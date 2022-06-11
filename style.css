@@ -1,0 +1,113 @@
+/*
+  Click and drag to attract
+  Right click to repulse
+  Mouse-wheel click to create a time dilation field
+  Use the Controls to decrease or increase
+  the particle count to tweak performance.
+*/
+
+body, html {
+  margin: 0;
+  padding: 0;
+  color: white;
+  font-family: 'Kdam Thmor Pro', sans-serif;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+canvas {
+  display: block;
+  position: absolute;
+  z-index: -1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.pisagorLogo {
+  max-width: 100px;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.social-icon {
+  width: 32px;
+  transition: all 100ms linear;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+/* HERO SECTION */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 1080px;
+  overflow: hidden;
+  animation: appear 10s linear;
+}
+
+@keyframes appear {
+  0% {
+    max-height: 0;
+  }
+  50% {
+    max-height: 250px;
+  }
+  100% {
+    max-height: 1000px;
+  }
+}
+
+.main-logo {
+  max-width: 512px;
+}
+
+@media screen and (max-width: 1080px) {
+  .main-logo {
+    max-width: 320px;
+  }
+  .pisagorLogo {
+    max-width: 64px;
+  }
+}
+
+.header {
+  letter-spacing: 8px;
+}
+
+.timer {
+  display: flex;
+  gap: 4rem;
+}
+
+.timer div {
+  display: flex;
+  flex-direction: column;
+  font-size: 4rem;
+}
+
+.timer div span {
+  font-size: 1rem;
+  color: rgb(199, 199, 199);
+  align-self: flex-start;
+}
