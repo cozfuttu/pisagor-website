@@ -8,19 +8,18 @@ const Floating = styled.div`
   background: white;
   box-shadow: var(--boxShadow);
   border-radius: 16px;
-  min-height: 3rem;
-  min-width: 10rem;
-  padding: 0.4rem 2rem;
+  max-height: 4.5rem;
+  padding: 0 28px 0 0;
 
   * {
     position: relative;
   }
 
-  img {
-    width: 90px;
+  & > img {
+    transform: scale(0.4);
   }
 
-  span {
+  & > span {
     font-family: sans-serif;
     font-size: 1rem;
   }
@@ -35,7 +34,7 @@ interface Props {
 const FloadingDiv: React.FC<Props> = ({ image, text1, text2 }) => {
   return (
     <Floating>
-      <img src={image} alt="Pisagor boy" />
+      <img src={image} alt="Pisagor Logo" />
       <span>
         {text1}
         <br />
