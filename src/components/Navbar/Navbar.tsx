@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { Link } from 'components/Link'
 import { Button } from '../Button'
 import { Toggle } from 'components/Toggle'
+import { Text } from 'components/Text'
 
 const HeaderWrapper = styled.header`
   max-width: 85%;
@@ -15,7 +16,7 @@ const HeaderWrapper = styled.header`
 `
 
 const Menu = styled.nav<{ isOpen: boolean }>`
-  @media (max-width: 48rem) {
+  ${p => p.theme.mediaQueries.m} {
     display: block;
     position: absolute;
     right: -20rem;
@@ -35,17 +36,16 @@ const MobileMenuContainer = styled.div`
   align-items: center;
   gap: 4.8rem;
 
-  @media (max-width: 64rem) {
+  ${p => p.theme.mediaQueries.l} {
     gap: 2.4rem;
   }
 
-  @media (max-width: 48rem) {
+  // MOBILE
+  ${p => p.theme.mediaQueries.m} {
     z-index: 12;
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 200px;
+    top: 50vh;
+    left: 50vw;
     flex-direction: column;
   }
 `
@@ -53,12 +53,13 @@ const MobileMenuContainer = styled.div`
 const Logo = styled.div`
   display: flex;
   align-items: center;
+  gap: 2rem;
 `
 
 const MobileMenuIcon = styled.div`
   display: none;
 
-  @media (max-width: 48rem) {
+  ${p => p.theme.mediaQueries.m} {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -76,7 +77,14 @@ const MobileMenuIcon = styled.div`
 `
 
 const ContactButtonContainer = styled.div`
-  @media (max-width: 48rem) {
+ ${p => p.theme.mediaQueries.m} {
+    display: none;
+  }
+`
+
+const LogoText = styled(Text)`
+  font-size: ${p => p.theme.fontSizes.header}rem;
+  ${p => p.theme.mediaQueries.m} {
     display: none;
   }
 `
@@ -89,7 +97,10 @@ const Navbar: React.FC = () => {
   return (
     <HeaderWrapper>
       <Logo>
-        <img src="newimg/pisagor_logo.webp" alt="Pisagor Logo" style={{ width: '10rem' }} />
+        <Link to="/">
+          <img src="img/pisagor_logo.webp" alt="Pisagor Logo" style={{ height: '10rem' }} />
+        </Link>
+        <LogoText color='primary'>Pisagor</LogoText>
         <Toggle isActive={colors.id === 'dark'} onToggle={setTheme} />
       </Logo>
       <Menu isOpen={menuOpen}>

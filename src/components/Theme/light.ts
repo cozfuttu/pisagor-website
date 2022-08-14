@@ -1,17 +1,14 @@
-import { GlobalColors, ThemedColors } from "./types";
-
-const globalLightColors: GlobalColors = {
-  primaryColor: "#3681AA",
-  secondaryColor: "#4A3C94",
-  text: "#000c",
-  bodyBackgroundColor: "#fff",
-};
+import { globalColors } from "./config";
+import { ThemedColors } from "./types";
 
 const lightTheme: ThemedColors = {
-  ...globalLightColors,
+  ...globalColors,
   id: "light",
-  primaryButton: `linear-gradient(180deg, ${globalLightColors.primaryColor} 0%, ${globalLightColors.secondaryColor} 100%)`,
-  secondaryButton: "",
+  text: "#000c",
+  bodyBackgroundColor: "#fff",
+  cardBackgroundColor: "#A6B5EA",
+  secondaryButton: "#00003f",
+  modalBackgroundColor: "#A6B5EA",
 };
 
 export default lightTheme;

@@ -12,7 +12,7 @@ const ToggleWrapper = styled.div`
   border-radius: 1.6rem;
   border: 1px solid #666;
   display: flex;
-  background: ${p => p.theme.colors.primaryButton};
+  background: ${p => p.theme.gradients.primaryGradient};
 `
 
 const Notch = styled.div<{ isActive: boolean }>`

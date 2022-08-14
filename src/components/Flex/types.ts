@@ -1,5 +1,6 @@
-import { FlexboxProps, SpaceProps } from "styled-system";
+import { FlexboxProps, SpaceProps, MaxWidthProps } from "styled-system";
+import { DefaultTheme } from "styled-components";
 
-export interface FlexProps extends FlexboxProps, SpaceProps {
+export interface FlexProps extends FlexboxProps, SpaceProps, MaxWidthProps {
   gap?: number;
 }

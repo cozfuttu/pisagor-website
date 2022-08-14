@@ -20,8 +20,12 @@ const Link: React.FC<LinkProps> = ({ isActive, external, children, ...props }) =
 const StyledLink = styled(Link) <LinkProps>`
   font-weight: ${p => p.isActive ? 'bold' : 'normal'};
   font-size: 1.6rem;
-  color: ${p => p.isActive ? p.theme.colors.primaryColor : p.theme.colors.secondaryColor};
+  color: ${p => p.isActive ? p.theme.colors.primary : p.theme.colors.secondary};
   text-decoration: none;
+
+  ${p => p.theme.mediaQueries.m} {
+    font-size: 6.4rem;
+  }
 `
 
 export default StyledLink

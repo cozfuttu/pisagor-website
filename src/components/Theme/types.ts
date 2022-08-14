@@ -1,16 +1,23 @@
 export type LightOrDark = "light" | "dark";
 
 export interface GlobalColors {
-  primaryColor: string;
-  secondaryColor: string;
-  text: string;
-  bodyBackgroundColor: string;
+  primary: string;
+  secondary: string;
+  textGray: string;
+}
+
+export interface Gradients {
+  primaryGradient: string;
+  primaryGradientHorizontal: string;
 }
 
 export interface ThemedColors extends GlobalColors {
   id: LightOrDark;
-  primaryButton: string;
+  text: string;
   secondaryButton: string;
+  bodyBackgroundColor: string;
+  cardBackgroundColor: string;
+  modalBackgroundColor: string;
 }
 
 export interface Breakpoints {
@@ -32,4 +39,5 @@ export interface FontSizes {
   m: number;
   l: number;
   xl: number;
+  header: number;
 }

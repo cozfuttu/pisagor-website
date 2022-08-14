@@ -1,10 +1,17 @@
 import globalTheme from "./config";
 import darkTheme from "./dark";
 import lightTheme from "./light";
-import { Breakpoints, FontSizes, MediaQueries, ThemedColors } from "./types";
+import {
+  Breakpoints,
+  FontSizes,
+  Gradients,
+  MediaQueries,
+  ThemedColors,
+} from "./types";
 
 export interface PisagorTheme {
   colors: ThemedColors;
+  gradients: Gradients;
   breakpoints: Breakpoints;
   mediaQueries: MediaQueries;
   fontSizes: FontSizes;
