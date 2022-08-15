@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useContext, useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { createGlobalStyle, ThemeProvider } from 'styled-components';
 import {
   BrowserRouter,
@@ -42,6 +42,7 @@ const Home = lazy(() => import('./views/Home'))
 const Services = lazy(() => import('./views/Services'))
 const Projects = lazy(() => import('./views/Projects'))
 const About = lazy(() => import('./views/About'))
+const Contact = lazy(() => import('./views/Contact'))
 
 const App = () => {
   const [theme, setTheme] = useState<PisagorTheme>(darkThemeConfig)
@@ -63,6 +64,7 @@ const App = () => {
               <Route path="/services" element={<Services />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

@@ -120,7 +120,7 @@ const Navbar: React.FC = () => {
         </MobileMenuContainer>
       </Menu>
       <ContactButtonContainer>
-        <Button>Contact</Button>
+        <Link to="/contact"><Button>Contact</Button></Link>
       </ContactButtonContainer>
       <MobileMenuIcon onClick={() => setMenuOpen((prev) => !prev)}>
         <div />

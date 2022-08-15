@@ -1,5 +1,5 @@
 import React from 'react'
-import { Layout, Text, Flex, Button, Divider, Circle } from 'components'
+import { Layout, Text, Flex, Button, Divider, Circle, Link } from 'components'
 import styled from 'styled-components'
 
 const ImageContainer = styled.div`
@@ -32,7 +32,7 @@ const Home: React.FC = () => {
         <Divider fullWidth />
         <Text>Because we do <i>everything about blockchain</i></Text>
         <ButtonContainer>
-          <Button variant='primary'>Contact Us</Button>
+          <Link to="/contact"><Button variant='primary'>Contact Us</Button></Link>
           <Button variant='secondary'>Deploy Your ERC20</Button>
         </ButtonContainer>
       </Flex>
