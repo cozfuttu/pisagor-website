@@ -8,6 +8,7 @@ import { Flex } from 'components/Flex';
 import { Text } from 'components/Text';
 import { Button } from 'components/Button';
 import styled from 'styled-components';
+import { breakpoints } from 'components/Theme/config';
 
 export interface SlideProps {
   imgUri: string;
@@ -59,6 +60,18 @@ const SlideRow = styled(Flex)`
   }
 `
 
+const sliderBreakpoints = {
+  [breakpoints.s * 16]: {
+    slidesPerView: 1,
+  },
+  [breakpoints.m * 16]: {
+    slidesPerView: 2
+  },
+  [breakpoints.l * 16]: {
+    slidesPerView: 3
+  }
+}
+
 interface SliderProps {
   slides: SlideProps[];
   onClick?: (p?: any) => void;
@@ -83,9 +96,9 @@ const Slider: React.FC<SliderProps> = ({ slides, onClick }) => {
   return (
     <StyledSwiper
       modules={[Scrollbar]}
-      slidesPerView={3}
       scrollbar={{ draggable: true, hide: false }}
       grabCursor
+      breakpoints={sliderBreakpoints}
     >
       {swiperSlides}
     </StyledSwiper>

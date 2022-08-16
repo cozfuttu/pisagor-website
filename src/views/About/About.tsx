@@ -13,6 +13,12 @@ const Container = styled(Flex) <{ borderColor: keyof GlobalColors }>`
   
   & > img {
     height: 30rem;
+    object-fit: contain;
+    margin: 3rem;
+  }
+
+  ${p => p.theme.mediaQueries.l} {
+    flex-direction: column;
   }
 `
 

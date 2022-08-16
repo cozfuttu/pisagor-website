@@ -39,6 +39,7 @@ const StyledCard = styled.div`
 
   & > img {
     max-height: 96px;
+    max-width: 75%;
     color: ${p => p.theme.colors.primary}
   }
 

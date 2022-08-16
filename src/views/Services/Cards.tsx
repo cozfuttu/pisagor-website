@@ -24,7 +24,7 @@ const CARD_INFO: CardProps[] = [
     type: 'Blockchain',
     imageUri: 'everything',
     title: 'DAO',
-    description: 'Fuck my Dick',
+    description: 'Decentralized and Fair',
   },
   {
     type: 'Blockchain',

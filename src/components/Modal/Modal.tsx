@@ -20,6 +20,19 @@ const StyledModal = styled.div`
   ${p => p.theme.mediaQueries.s} {
     max-width: 300px;
   }
+
+  &::-webkit-scrollbar {
+    background-color: #fff0;
+    border-radius: 16px;
+    width: 14px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: ${p => p.theme.gradients.primaryGradient};
+    border-radius: 16px;
+    background-clip: content-box;
+    border: 4px solid transparent;
+  }
 `
 
 const ModalImage = styled.img`
