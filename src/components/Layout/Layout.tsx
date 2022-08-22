@@ -11,6 +11,7 @@ const StyledLayout = styled.main`
   display: flex;
   justify-content: space-between;
   gap: 3.2rem;
+  margin-bottom: 64px;
 
   ${p => p.theme.mediaQueries.m} {
     text-align: center;
