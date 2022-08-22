@@ -1,3 +1,4 @@
+import { createGlobalStyle } from "styled-components";
 import globalTheme from "./config";
 import darkTheme from "./dark";
 import lightTheme from "./light";
@@ -26,6 +27,48 @@ export const lightThemeConfig: PisagorTheme = {
   colors: lightTheme,
   ...globalTheme,
 };
+
+export const GlobalStyle = createGlobalStyle`
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+html {
+  font-size: 62.5%; // 1rem = 10px
+  
+  ${(p) => p.theme.mediaQueries.xl} {
+    font-size: 50%; // 1rem = 8px
+  }
+
+  ${(p) => p.theme.mediaQueries.m} {
+    font-size: 37.5%; // 1rem = 6px
+  }
+}
+body {
+  background: ${(p) => p.theme.colors.bodyBackgroundColor};
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: ${(p) => p.theme.colors.text};
+
+  &::-webkit-scrollbar {
+  background-color: #fff0;
+  border-radius: 16px;
+  width: 20px;
+}
+
+&::-webkit-scrollbar-thumb {
+  background: ${(p) => p.theme.gradients.primaryGradient};
+  border-radius: 16px;
+  background-clip: content-box;
+  border: 6px solid transparent;
+}
+}
+
+#root {
+  min-height: 100vh;
+}
+`;
 
 export { default as lightTheme } from "./light";
 export { default as darkTheme } from "./dark";

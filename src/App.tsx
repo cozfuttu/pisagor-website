@@ -1,42 +1,13 @@
 import React, { lazy, Suspense, useState } from 'react';
-import { createGlobalStyle, ThemeProvider } from 'styled-components';
+import { ThemeProvider } from 'styled-components';
 import {
   BrowserRouter,
   Routes,
   Route,
 } from "react-router-dom";
-import { PisagorTheme, darkThemeConfig, lightThemeConfig } from 'components';
+import { PisagorTheme, darkThemeConfig, lightThemeConfig, GlobalStyle } from 'components';
 import { Loader } from 'components/Loader';
 import ModalContext from 'context/modalContext';
-
-const GlobalStyle = createGlobalStyle`
-  * {
-    box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
-  }
-  html {
-    font-size: 62.5%; // 1rem = 10px
-    
-    ${p => p.theme.mediaQueries.xl} {
-      font-size: 50%; // 1rem = 8px
-    }
-
-    ${p => p.theme.mediaQueries.m} {
-      font-size: 37.5%; // 1rem = 6px
-    }
-  }
-  body {
-    background: ${p => p.theme.colors.bodyBackgroundColor};
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    color: ${p => p.theme.colors.text};
-  }
-  
-  #root {
-    min-height: 100vh;
-  }
-`
 
 const Home = lazy(() => import('./views/Home'))
 const Services = lazy(() => import('./views/Services'))
