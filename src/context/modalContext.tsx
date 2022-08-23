@@ -5,7 +5,7 @@ import styled from "styled-components";
 interface ModalProps {
   title: string
   details: string
-  imgUri: string
+  imageUri: string
 }
 
 const Wrapper = styled.div`
@@ -36,7 +36,7 @@ export const initialCtx = {
   isShown: false,
   title: "",
   details: "",
-  imgUri: "",
+  imageUri: "",
   handleShow: (p: ModalProps) => { },
   handleHide: () => { },
 };

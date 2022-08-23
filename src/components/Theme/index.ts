@@ -72,3 +72,5 @@ body {
 
 export { default as lightTheme } from "./light";
 export { default as darkTheme } from "./dark";
+export * from "./config";
+export * from "./types";

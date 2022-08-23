@@ -32,6 +32,8 @@ const StyledCard = styled.div`
   padding: 1.5rem 1rem;
   transition: all 200ms linear;
   position: relative;
+  width: 220px;
+  height: 380px;
 
   :hover {
     z-index: 20;
@@ -67,10 +69,10 @@ export interface CardProps {
 const ServiceCard: React.FC<CardProps> = ({ type, imageUri, title, description }) => {
   return (
     <StyledCard>
-      <Text variant="s" color="textGray" mb={4} style={{ alignSelf: 'flex-start' }}>{type}</Text>
+      <Text color="textGray" mb={4} style={{ alignSelf: 'flex-start', fontSize: '16px' }}>{type}</Text>
       <img src={`img/${imageUri}.svg`} alt={imageUri} />
-      <Text variant='s' mt={1}>{title}</Text>
-      <Text variant='s' color='primary'>{description}</Text>
+      <Text mt={1} style={{ fontSize: '16px' }}>{title}</Text>
+      <Text color='primary' style={{ fontSize: '16px' }}>{description}</Text>
       <Button variant="secondary" mt={40} mb={16}>Learn More</Button>
     </StyledCard>
   )

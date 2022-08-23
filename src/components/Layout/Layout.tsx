@@ -10,7 +10,7 @@ const StyledLayout = styled.main`
   padding: 0 1.6rem;
   display: flex;
   justify-content: space-between;
-  gap: 3.2rem;
+  gap: 48px;
   margin-bottom: 64px;
 
   ${p => p.theme.mediaQueries.m} {

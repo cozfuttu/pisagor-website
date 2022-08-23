@@ -1,17 +1,17 @@
 import React from 'react'
-import { Scrollbar } from 'swiper'
+import { Scrollbar, Navigation, Pagination } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 import "swiper/css";
 import "swiper/css/scrollbar";
-import { Flex } from 'components/Flex';
-import { Text } from 'components/Text';
-import { Button } from 'components/Button';
+import "swiper/css/pagination"
+import "swiper/css/navigation"
 import styled from 'styled-components';
 import { breakpoints } from 'components/Theme/config';
+import { SwiperModule } from 'swiper/types';
 
 export interface SlideProps {
-  imgUri: string;
+  imageUri: string;
   title: string;
   details: string;
 }
@@ -39,26 +39,7 @@ const StyledSwiper = styled(Swiper)`
     }
 `
 
-const StyledSlide = styled.div`
-  border: 4px solid ${p => p.theme.colors.secondary};
-  border-radius: 8px;
-  background: ${p => p.theme.colors.cardBackgroundColor};
-  img {
-    width: 100%;
-  }
-`
 
-const SlideRow = styled(Flex)`
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
-  padding: 2rem;
-
-  ${p => p.theme.mediaQueries.m} {
-    flex-direction: column;
-    gap: 2rem;
-  }
-`
 
 const sliderBreakpoints = {
   [breakpoints.s * 16]: {
@@ -73,32 +54,38 @@ const sliderBreakpoints = {
 }
 
 interface SliderProps {
-  slides: SlideProps[];
-  onClick?: (p?: any) => void;
+  slides: React.ReactElement[];
+  centeredSlides?: boolean
+  nav?: boolean
+  pagination?: boolean
+  scrollbar?: boolean
 }
 
-const Slider: React.FC<SliderProps> = ({ slides, onClick }) => {
+const Slider: React.FC<SliderProps> = ({ slides, centeredSlides, nav = false, pagination = false, scrollbar = false }) => {
   const swiperSlides = slides.map((slide) => {
     return (
-      <SwiperSlide className='styled-slide' key={slide.imgUri}>
-        <StyledSlide>
-          <img src={`img/${slide.imgUri}.webp`} alt={slide.imgUri} />
-          <SlideRow >
-            <Text variant='l' color='secondary' bold>{slide.title}</Text>
-            <Button variant='secondary' onClick={() => onClick && onClick(slide)}>Learn More</Button>
-          </SlideRow>
-        </StyledSlide>
+      <SwiperSlide className='styled-slide' key={slide.props.imageUri}>
+        {slide}
       </SwiperSlide>
     )
   }
   )
 
+  const modules: SwiperModule[] = []
+  if (nav) modules.push(Navigation)
+  if (pagination) modules.push(Pagination)
+  if (scrollbar) modules.push(Scrollbar)
+
   return (
     <StyledSwiper
-      modules={[Scrollbar]}
-      scrollbar={{ draggable: true, hide: false }}
+      modules={modules}
+      scrollbar={scrollbar && { draggable: true, hide: false }}
+      pagination={pagination && { type: 'bullets', clickable: true, dynamicBullets: true, dynamicMainBullets: 3 }}
       grabCursor
+      spaceBetween={20}
       breakpoints={sliderBreakpoints}
+      centeredSlides={centeredSlides}
+      centerInsufficientSlides
     >
       {swiperSlides}
     </StyledSwiper>

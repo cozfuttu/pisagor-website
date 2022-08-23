@@ -53,10 +53,10 @@ const ModalContent = styled.div`
 `
 
 const Modal = () => {
-  const { title, details, imgUri } = useContext(ModalContext)
+  const { title, details, imageUri } = useContext(ModalContext)
   return (
     <StyledModal>
-      <ModalImage src={`img/${imgUri}.webp`} alt={imgUri} />
+      <ModalImage src={`img/${imageUri}.webp`} alt={imageUri} />
       <ModalContent>
         <Text variant='l' color='secondary'>{title}</Text>
         <Text variant='s'>{details}</Text>
