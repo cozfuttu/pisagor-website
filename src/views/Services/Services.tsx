@@ -7,7 +7,7 @@ import Cards from './Cards'
 const Services: React.FC = () => {
   const { isXl, isL } = useBreakpoints()
   return (
-    <Layout style={{ flexDirection: isXl ? 'column' : 'row' }}>
+    <Layout style={{ flexDirection: isXl ? 'column' : 'row', maxHeight: 'initial' }}>
       <Flex flexDirection='column' flex={1} justifyContent='space-between'>
         <Text variant='xl' color='primary' bold>Blockchain Services {'&'} <b>Solutions</b></Text>
         <Divider />

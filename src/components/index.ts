@@ -5,6 +5,7 @@ export * from "./Flex";
 export * from "./Input";
 export * from "./Layout";
 export * from "./Link";
+export * from "./Loader";
 export * from "./Navbar";
 export * from "./Slider";
 export * from "./Text";

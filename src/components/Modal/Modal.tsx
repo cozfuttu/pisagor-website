@@ -1,5 +1,5 @@
 import { Text } from 'components/Text'
-import { ModalContext } from 'context/modalContext'
+import { ModalContext } from 'components/context/modalContext'
 import React, { useContext } from 'react'
 import styled from 'styled-components'
 

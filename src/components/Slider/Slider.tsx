@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/scrollbar";
 import "swiper/css/pagination"
 import "swiper/css/navigation"
+
 import styled from 'styled-components';
 import { breakpoints } from 'components/Theme/config';
 import { SwiperModule } from 'swiper/types';

@@ -6,7 +6,7 @@ const StyledLayout = styled.main`
   width: 164rem;
   max-width: 86%;
   max-height: 90vh;
-  margin: 6.4rem auto 0 auto;
+  margin: 6.4rem auto;
   padding: 0 1.6rem;
   display: flex;
   justify-content: space-between;

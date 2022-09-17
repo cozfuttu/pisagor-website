@@ -1,8 +1,7 @@
 import { Button, Flex, SlideProps, Text } from 'components'
-import { ModalContext } from 'context/modalContext'
-import React from 'react'
-import { useContext } from 'react'
+import React, { useContext } from 'react'
 import styled from 'styled-components'
+import { ModalContext } from 'components/context/modalContext'
 
 const StyledSlide = styled.div`
   border: 4px solid ${p => p.theme.colors.secondary};

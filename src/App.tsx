@@ -7,7 +7,7 @@ import {
 } from "react-router-dom";
 import { PisagorTheme, darkThemeConfig, lightThemeConfig, GlobalStyle } from 'components';
 import { Loader } from 'components/Loader';
-import ModalContext from 'context/modalContext';
+import ModalContext from 'components/context/modalContext';
 
 const Home = lazy(() => import('./views/Home'))
 const Services = lazy(() => import('./views/Services'))
