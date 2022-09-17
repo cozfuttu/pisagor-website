@@ -33,7 +33,7 @@ const Home: React.FC = () => {
         <Text>Because we do <i>everything about blockchain</i></Text>
         <ButtonContainer>
           <Link to="/contact"><Button variant='primary'>Contact Us</Button></Link>
-          <Button variant='secondary'>Deploy Your ERC20</Button>
+          <Link to="/deploy"><Button variant='secondary'>Deploy Your ERC20</Button></Link>
         </ButtonContainer>
       </Flex>
       <ImageContainer>

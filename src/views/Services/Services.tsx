@@ -5,7 +5,7 @@ import React from 'react'
 import Cards from './Cards'
 
 const Services: React.FC = () => {
-  const { isXl, isL } = useBreakpoints()
+  const { isXl } = useBreakpoints()
   return (
     <Layout style={{ flexDirection: isXl ? 'column' : 'row', maxHeight: 'initial' }}>
       <Flex flexDirection='column' flex={1} justifyContent='space-between'>

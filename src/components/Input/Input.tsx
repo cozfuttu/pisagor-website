@@ -1,13 +1,13 @@
 import { InputHTMLAttributes, MutableRefObject } from "react";
 import styled from "styled-components";
 
-const Wrapper = styled.div`
+const InputWrapper = styled.div<{ small?: boolean }>`
   display: flex;
   flex-direction: column;
   font-size: 16px;
   max-width: 90%;
-  min-width: 250px;
-  width: 464px;
+  min-width: ${p => p.small ? '75px' : '250px'};
+  width: ${p => p.small ? "100px" : "464px"};
   height: 62px;
 `
 
@@ -25,16 +25,36 @@ const StyledInput = styled.input`
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string
+  small?: boolean
   ref?: MutableRefObject<HTMLInputElement>
 }
 
-const Input: React.FC<InputProps> = ({ label, ref, ...props }) => {
+export const Input: React.FC<InputProps> = ({ label, ref, small, ...props }) => {
   return (
-    <Wrapper>
+    <InputWrapper small={small}>
       <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
       <StyledInput {...props} ref={ref} />
-    </Wrapper>
+    </InputWrapper>
   )
 }
 
-export default Input
+const CheckboxWrapper = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+`
+
+const StyledCheckbox = styled.input`
+  width: 2.4rem;
+  height: 2.4rem;
+`
+
+export const Checkbox: React.FC<InputProps> = ({ label, ref, ...props }) => {
+  return (
+    <CheckboxWrapper>
+      <StyledCheckbox type="checkbox" {...props} ref={ref} />
+      <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
+    </CheckboxWrapper>
+  )
+}

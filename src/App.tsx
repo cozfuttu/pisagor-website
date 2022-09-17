@@ -14,6 +14,7 @@ const Services = lazy(() => import('./views/Services'))
 const Projects = lazy(() => import('./views/Projects'))
 const About = lazy(() => import('./views/About'))
 const Contact = lazy(() => import('./views/Contact'))
+const Deploy = lazy(() => import('./views/DeployERC20'))
 
 const App = () => {
   const [theme, setTheme] = useState<PisagorTheme>(darkThemeConfig)
@@ -36,6 +37,7 @@ const App = () => {
               <Route path="/projects" element={<Projects />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/deploy" element={<Deploy />} />
             </Routes>
           </Suspense>
         </BrowserRouter>
