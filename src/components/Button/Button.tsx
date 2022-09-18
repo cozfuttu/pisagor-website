@@ -22,6 +22,7 @@ const StyledButton = styled.button<ButtonProps>`
   transition: all 100ms linear;
   width: fit-content;
   align-items: center;
+  max-height: 46px;
 
   &:disabled {
     background: #eee;

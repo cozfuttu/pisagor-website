@@ -1,13 +1,14 @@
-import React, { lazy, Suspense, useState } from 'react';
-import { ThemeProvider } from 'styled-components';
+import React, { lazy, Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
   Routes,
   Route,
 } from "react-router-dom";
-import { PisagorTheme, darkThemeConfig, lightThemeConfig, GlobalStyle } from 'components';
+import { GlobalStyle } from 'components';
 import { Loader } from 'components/Loader';
 import ModalContext from 'components/context/modalContext';
+import ThemeProvider from 'components/context/themeContext';
+import initializeFirebase from 'helpers/initializeFirebase';
 
 const Home = lazy(() => import('./views/Home'))
 const Services = lazy(() => import('./views/Services'))
@@ -17,16 +18,13 @@ const Contact = lazy(() => import('./views/Contact'))
 const Deploy = lazy(() => import('./views/DeployERC20'))
 
 const App = () => {
-  const [theme, setTheme] = useState<PisagorTheme>(darkThemeConfig)
 
-  const themeProp = {
-    ...theme, setTheme: () => {
-      setTheme(s => s.colors.id === 'dark' ? lightThemeConfig : darkThemeConfig)
-    }
-  }
+  useEffect(() => {
+    initializeFirebase()
+  }, [])
 
   return (
-    <ThemeProvider theme={themeProp}>
+    <ThemeProvider>
       <ModalContext>
         <GlobalStyle />
         <BrowserRouter>
