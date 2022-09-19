@@ -5,6 +5,7 @@ import { Link } from 'components/Link'
 import { Button } from '../Button'
 import { Toggle } from 'components/Toggle'
 import { Text } from 'components/Text'
+import ConnectButton from './ConnectButton'
 
 const HeaderWrapper = styled.header`
   max-width: 85%;
@@ -77,7 +78,9 @@ const MobileMenuIcon = styled.div`
 `
 
 const ContactButtonContainer = styled.div`
- ${p => p.theme.mediaQueries.m} {
+  display: flex;
+  gap: 2.4rem;
+  ${p => p.theme.mediaQueries.m} {
     display: none;
   }
 `
@@ -121,6 +124,7 @@ const Navbar: React.FC = () => {
       </Menu>
       <ContactButtonContainer>
         <Link to="/contact"><Button>Contact</Button></Link>
+        <ConnectButton />
       </ContactButtonContainer>
       <MobileMenuIcon onClick={() => setMenuOpen((prev) => !prev)}>
         <div />

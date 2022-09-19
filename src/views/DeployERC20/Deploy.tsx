@@ -1,23 +1,29 @@
+import { useWeb3React } from '@web3-react/core'
 import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox } from 'components'
+import createContract from 'helpers/createContract'
+import { addContract, addContractToUser } from 'helpers/firebaseHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
 import React, { BaseSyntheticEvent, ChangeEvent, useState } from 'react'
+import { ContractProps } from 'types/ContractProps'
+import Web3 from 'web3'
 
-const initialInputState = {
+const initialInputState: ContractProps = {
   name: "",
   symbol: "",
   transferTax: false,
-  transferTaxPercentage: 0,
+  transferTaxPercentage: '0',
   whitelisting: false,
   antiWhale: false,
-  antiWhalePercentage: 0,
+  antiWhalePercentage: '0',
   limitedSupply: false,
-  limitedSupplyAmount: 0,
+  limitedSupplyAmount: '0',
 }
 
 const Deploy: React.FC = () => {
   const { isM } = useBreakpoints()
+  const { account, library } = useWeb3React<Web3>()
 
-  const [inputState, setInputState] = useState(initialInputState)
+  const [inputState, setInputState] = useState<ContractProps>(initialInputState)
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const state = e.target.type === "checkbox" ? e.target.checked : e.target.value
     setInputState({
@@ -26,8 +32,26 @@ const Deploy: React.FC = () => {
     })
   }
 
-  const handleSubmit = (e: BaseSyntheticEvent) => {
+  const handleSubmit = async (e: BaseSyntheticEvent) => {
     e.preventDefault()
+    if (account && library) {
+
+      // CREATING THE SOL FILE IN THE BACKEND
+      const { bytecode, abi } = await createContract(inputState, account)
+      const contract = new library.eth.Contract(abi)
+
+      // DEPLOYING THE CONTRACT WITH BYTECODE
+      const result = await contract.deploy({ data: bytecode }).send({ from: account }, (err, res) => {
+        if (err) console.log('an error occured while deploying: ', err)
+        else return res
+      })
+
+      // SAVING THE CONTRACT TO FIREBASE
+      addContractToUser(result.options.address, account)
+      addContract(result.options.address, inputState)
+
+      console.log('deployresult: ', result)
+    }
   }
 
   return (

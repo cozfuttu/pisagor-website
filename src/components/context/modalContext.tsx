@@ -3,9 +3,10 @@ import React, { createContext, useState } from "react";
 import styled from "styled-components";
 
 interface ModalProps {
-  title: string
-  details: string
-  imageUri: string
+  title?: string
+  details?: string
+  imageUri?: string
+  customModal?: React.ReactElement
 }
 
 const Wrapper = styled.div`
@@ -37,6 +38,7 @@ export const initialCtx = {
   title: "",
   details: "",
   imageUri: "",
+  customModal: <></>,
   handleShow: (p: ModalProps) => { },
   handleHide: () => { },
 };
@@ -60,7 +62,7 @@ const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {state.isShown &&
         <Wrapper>
           <Overlay onClick={handleHide} />
-          <Modal />
+          {state.customModal || <Modal />}
         </Wrapper>
       }
       {children}
