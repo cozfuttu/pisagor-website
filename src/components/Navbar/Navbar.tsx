@@ -101,7 +101,7 @@ const Navbar: React.FC = () => {
     <HeaderWrapper>
       <Logo>
         <Link to="/">
-          <img src="img/pisagor_logo.webp" alt="Pisagor Logo" style={{ height: '10rem' }} />
+          <img src="/img/pisagor_logo.webp" alt="Pisagor Logo" style={{ height: '10rem' }} />
         </Link>
         <LogoText color='primary'>Pisagor</LogoText>
         <Toggle isActive={colors.id === 'dark'} onToggle={setTheme} />

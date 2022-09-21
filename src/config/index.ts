@@ -1,1 +1,2 @@
 export const CHAIN_ID = 5;
+export const DEPLOYED_CONTRACTS_KEY = 'DEPLOYED_CONTRACTS'

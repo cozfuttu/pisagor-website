@@ -1,7 +1,10 @@
+const { default: axios } = require("axios");
 const bodyParser = require("body-parser");
 const express = require("express");
 const fs = require("fs");
 const solc = require("solc");
+require("dotenv").config();
+const { getApiEndpointFromChainId } = require("./helpers/chainHelpers");
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -72,6 +75,59 @@ app.use("/api/createContract", (req, res, next) => {
   const abi = output.contracts[`${account}.sol`][name].abi;
 
   res.send({ bytecode: "0x" + bytecode, abi });
+});
+
+app.use("/api/verifyContract", async (req, res) => {
+  const { contractAddress, chainId, account, contractName } = req.body;
+  const { endpoint, apiKey } = getApiEndpointFromChainId(chainId);
+
+  const contractFilePath = `./server/contracts/${account}.sol`;
+  const contractCode = fs.readFileSync(contractFilePath).toString();
+
+  try {
+    const verifyResult = await axios.post(
+      endpoint,
+      new URLSearchParams({
+        apikey: apiKey,
+        module: "contract",
+        action: "verifysourcecode",
+        contractaddress: contractAddress,
+        sourceCode: contractCode,
+        codeformat: "solidity-single-file",
+        contractname: contractName,
+        compilerversion: "v0.8.17+commit.8df45f5f",
+        optimizationUsed: "0",
+        licenseType: "3",
+      })
+    );
+
+    res.json({ verifyResult: verifyResult.data });
+  } catch (e) {
+    console.log("An error occured: " + e);
+  }
+});
+
+app.use("/api/getContractABI", async (req, res, next) => {
+  const { contractAddress, chainId } = req.body;
+  const { endpoint, apiKey } = getApiEndpointFromChainId(chainId);
+  try {
+    const abiResult = await axios.post(
+      endpoint,
+      new URLSearchParams({
+        module: "contract",
+        action: "getabi",
+        address: contractAddress,
+        apikey: apiKey,
+      })
+    );
+
+    console.log("abiResult: ", JSON.parse(abiResult.data.result));
+
+    res.json({ abiResult: JSON.parse(abiResult.data.result) });
+  } catch (e) {
+    console.log("An error occured: " + e);
+    res.status(404).json({ abiResult: "Error!" });
+  }
 });
 
 app.listen(port, () => console.log(`Listening port ${port}`));

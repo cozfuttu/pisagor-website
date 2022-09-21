@@ -12,6 +12,17 @@ const Flex = styled.div<FlexProps>`
   ${flexbox}
   ${space}
   ${maxWidth}
+
+  &::-webkit-scrollbar {
+    background-color: #fff3;
+    border-radius: 8px;
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: ${(p) => p.theme.gradients.primaryGradient};
+    border-radius: 8px;
+  }
 `
 
 export default Flex

@@ -12,7 +12,7 @@ const Container = styled.div`
 const Loader: React.FC = () => {
   return (
     <Container>
-      <img src="img/loading.gif" alt="Loading" />
+      <img src="/img/loading.gif" alt="Loading" />
     </Container>
   )
 }

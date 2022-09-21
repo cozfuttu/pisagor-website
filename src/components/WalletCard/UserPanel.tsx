@@ -1,23 +1,10 @@
+import formatAddress from 'components/helpers/formatAddress'
 import { Link } from 'components/Link'
+import { StyledModal } from 'components/Modal'
 import { Text } from 'components/Text'
+import { getDeployedContracts } from 'helpers/contractHelpers'
 import React from 'react'
 import styled from 'styled-components'
-
-const StyledPanel = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 400px;
-  max-width: 70%;
-  min-height: 300px;
-  background: ${p => p.theme.colors.bodyBackgroundColor};
-  border-image: ${p => p.theme.gradients.primaryGradient} 1;
-  border-style: solid;
-  border-radius: 8px;
-  gap: 2.4rem;
-  padding: 24px;
-  z-index: 100;
-`
 
 const Body = styled.div`
   display: flex;
@@ -32,14 +19,15 @@ interface Props {
 }
 
 const UserPanel: React.FC<Props> = ({ onDismiss }) => {
+  const contracts = getDeployedContracts()
   return (
-    <StyledPanel>
+    <StyledModal>
       <Text>Panel</Text>
       <Body>
         <Text>Contracts</Text>
-        <Link to="/contracts/0x56783402186" onClick={onDismiss}>0x56783402186</Link>
+        {contracts ? contracts.map((contract) => <Link key={contract} to={`/contracts/${contract}`}>{formatAddress(contract)}</Link>) : <Text>You don't have any contracts deployed.</Text>}
       </Body>
-    </StyledPanel>
+    </StyledModal>
   )
 }
 

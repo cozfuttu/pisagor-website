@@ -1,0 +1,8 @@
+export { default as BinanceIcon } from './BinanceChain'
+export { default as CoinbaseIcon } from './Coinbase'
+export { default as CopyIcon } from './Copy'
+export { default as MathWalletIcon } from './MathWallet'
+export { default as MetamaskIcon } from './Metamask'
+export { default as TokenPocketIcon } from './TokenPocket'
+export { default as TrustWalletIcon } from './TrustWallet'
+export { default as WalletConnectIcon } from './WalletConnect'

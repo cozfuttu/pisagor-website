@@ -52,17 +52,17 @@ body {
   color: ${(p) => p.theme.colors.text};
 
   &::-webkit-scrollbar {
-  background-color: #fff0;
-  border-radius: 16px;
-  width: 20px;
-}
+    background-color: #fff0;
+    border-radius: 16px;
+    width: 20px;
+  }
 
-&::-webkit-scrollbar-thumb {
-  background: ${(p) => p.theme.gradients.primaryGradient};
-  border-radius: 16px;
-  background-clip: content-box;
-  border: 6px solid transparent;
-}
+  &::-webkit-scrollbar-thumb {
+    background: ${(p) => p.theme.gradients.primaryGradient};
+    border-radius: 16px;
+    background-clip: content-box;
+    border: 6px solid transparent;
+  }
 }
 
 #root {

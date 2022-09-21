@@ -10,6 +10,7 @@ const Projects = lazy(() => import('./views/Projects'))
 const About = lazy(() => import('./views/About'))
 const Contact = lazy(() => import('./views/Contact'))
 const Deploy = lazy(() => import('./views/DeployERC20'))
+const ContractPanel = lazy(() => import('./views/ContractPanel'))
 
 const App = () => {
   useEagerConnect()
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/deploy" element={<Deploy />} />
+        <Route path="/contracts/:contractAddress" element={<ContractPanel />} />
       </Routes>
     </Suspense>
   );

@@ -1,7 +1,6 @@
 import { useWeb3React } from '@web3-react/core'
 import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox } from 'components'
-import createContract from 'helpers/createContract'
-import { addContract, addContractToUser } from 'helpers/firebaseHelpers'
+import { addDeployedContract, createContract, verifyContract } from 'helpers/contractHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
 import React, { BaseSyntheticEvent, ChangeEvent, useState } from 'react'
 import { ContractProps } from 'types/ContractProps'
@@ -21,7 +20,7 @@ const initialInputState: ContractProps = {
 
 const Deploy: React.FC = () => {
   const { isM } = useBreakpoints()
-  const { account, library } = useWeb3React<Web3>()
+  const { account, library, chainId } = useWeb3React<Web3>()
 
   const [inputState, setInputState] = useState<ContractProps>(initialInputState)
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -32,25 +31,38 @@ const Deploy: React.FC = () => {
     })
   }
 
+
   const handleSubmit = async (e: BaseSyntheticEvent) => {
     e.preventDefault()
-    if (account && library) {
+    if (account && library && chainId) {
 
       // CREATING THE SOL FILE IN THE BACKEND
       const { bytecode, abi } = await createContract(inputState, account)
       const contract = new library.eth.Contract(abi)
 
       // DEPLOYING THE CONTRACT WITH BYTECODE
-      const result = await contract.deploy({ data: bytecode }).send({ from: account }, (err, res) => {
+      const deployResult = await contract.deploy({ data: bytecode }).send({ from: account }, (err, res) => {
         if (err) console.log('an error occured while deploying: ', err)
         else return res
       })
+        /*       .on('transactionHash', async () => {
+                handleShow({customModal: <DeployStatusModal status='pending' />})
+              }) */
+        .on('confirmation', async (confirmationNumber, receipt) => {
+          // WAITING UNTIL TRANSACTION STATUS IS SUCCESSFUL
+          if (confirmationNumber === 3) {
+            // VERIFYING THE CONTRACT
+            const verifyResult = await verifyContract(receipt.contractAddress!, chainId, account, inputState.name)
+            console.log('verifyResult: ', verifyResult)
+          }
+        })
+
+      // SAVING THE CONTRACT ADDRESS TO LOCAL STORAGE
+      addDeployedContract(deployResult.options.address)
 
       // SAVING THE CONTRACT TO FIREBASE
-      addContractToUser(result.options.address, account)
-      addContract(result.options.address, inputState)
-
-      console.log('deployresult: ', result)
+      /*       addContractToUser(result.options.address, account)
+            addContract(result.options.address, inputState) */
     }
   }
 
