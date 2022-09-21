@@ -4,6 +4,7 @@ export interface GlobalColors {
   primary: string;
   secondary: string;
   textGray: string;
+  fail: string;
 }
 
 export interface Gradients {

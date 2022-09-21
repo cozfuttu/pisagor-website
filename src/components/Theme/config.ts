@@ -32,6 +32,7 @@ export const globalColors: GlobalColors = {
   primary: "#3681AA",
   secondary: "#4A3C94",
   textGray: "#636363",
+  fail: "#aa3636",
 };
 
 export const gradients: Gradients = {

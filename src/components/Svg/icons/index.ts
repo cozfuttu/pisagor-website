@@ -1,6 +1,7 @@
 export { default as BinanceIcon } from './BinanceChain'
 export { default as CoinbaseIcon } from './Coinbase'
 export { default as CopyIcon } from './Copy'
+export { default as DeleteIcon } from './Delete'
 export { default as MathWalletIcon } from './MathWallet'
 export { default as MetamaskIcon } from './Metamask'
 export { default as TokenPocketIcon } from './TokenPocket'

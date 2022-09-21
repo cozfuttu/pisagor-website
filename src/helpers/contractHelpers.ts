@@ -31,18 +31,38 @@ export const getDeployedContracts = () => {
   const contractsStr = localStorage.getItem(DEPLOYED_CONTRACTS_KEY)
 
   if (contractsStr) {
-    const contractsArray: string[] = JSON.parse(contractsStr)
+    const contractsArray: Array<{ address: string, chainId: number }> = JSON.parse(contractsStr)
     return contractsArray
   }
   else return null
 }
 
-export const addDeployedContract = (address: string) => {
+export const getDeployedContract = (address: string) => {
+  const contractsStr = localStorage.getItem(DEPLOYED_CONTRACTS_KEY)
+
+  if (contractsStr) {
+    const contractsArray: Array<{ address: string, chainId: number }> = JSON.parse(contractsStr)
+    const foundContract = contractsArray.find((contract) => contract.address === address)
+    return foundContract
+  }
+  else return null
+}
+
+export const addDeployedContract = (address: string, chainId: number) => {
+  const contractsStr = localStorage.getItem(DEPLOYED_CONTRACTS_KEY)
+  const newContract = { address, chainId }
+  if (contractsStr) {
+    const contractsArray: Array<{ address: string, chainId: number }> = JSON.parse(contractsStr)
+    localStorage.setItem(DEPLOYED_CONTRACTS_KEY, JSON.stringify([...contractsArray, newContract]))
+  } else {
+    localStorage.setItem(DEPLOYED_CONTRACTS_KEY, JSON.stringify([newContract]))
+  }
+}
+
+export const deleteContract = (address: string) => {
   const contractsStr = localStorage.getItem(DEPLOYED_CONTRACTS_KEY)
   if (contractsStr) {
-    const contractsArray = JSON.parse(contractsStr)
-    localStorage.setItem(DEPLOYED_CONTRACTS_KEY, JSON.stringify([...contractsArray, address]))
-  } else {
-    localStorage.setItem(DEPLOYED_CONTRACTS_KEY, JSON.stringify([address]))
+    const contractsArray: Array<{ address: string, chainId: number }> = JSON.parse(contractsStr)
+    localStorage.setItem(DEPLOYED_CONTRACTS_KEY, JSON.stringify(contractsArray.filter((contractAddress) => contractAddress.address !== address)))
   }
 }

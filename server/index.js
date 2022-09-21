@@ -39,7 +39,7 @@ app.use("/api/createContract", (req, res, next) => {
   const code = erc20Library + "\n\n" + contract;
 
   fs.writeFileSync(path, code, {}, (err) => {
-    console.log("an error occured: ", err);
+    console.log("an error occured while writing to file: ", err);
   });
 
   const fileContent = fs.readFileSync(path).toString();
@@ -81,6 +81,8 @@ app.use("/api/verifyContract", async (req, res) => {
   const { contractAddress, chainId, account, contractName } = req.body;
   const { endpoint, apiKey } = getApiEndpointFromChainId(chainId);
 
+  console.log("endpoint: ", endpoint, "apikey: ", apiKey);
+
   const contractFilePath = `./server/contracts/${account}.sol`;
   const contractCode = fs.readFileSync(contractFilePath).toString();
 
@@ -101,15 +103,18 @@ app.use("/api/verifyContract", async (req, res) => {
       })
     );
 
+    console.log("verifyResult: ", verifyResult.data);
+
     res.json({ verifyResult: verifyResult.data });
   } catch (e) {
-    console.log("An error occured: " + e);
+    console.log("An error occured while verifying: " + e);
   }
 });
 
 app.use("/api/getContractABI", async (req, res, next) => {
   const { contractAddress, chainId } = req.body;
   const { endpoint, apiKey } = getApiEndpointFromChainId(chainId);
+  console.log("address: ", contractAddress, chainId);
   try {
     const abiResult = await axios.post(
       endpoint,
@@ -125,7 +130,7 @@ app.use("/api/getContractABI", async (req, res, next) => {
 
     res.json({ abiResult: JSON.parse(abiResult.data.result) });
   } catch (e) {
-    console.log("An error occured: " + e);
+    console.log("An error occured while getting ABI: " + e);
     res.status(404).json({ abiResult: "Error!" });
   }
 });

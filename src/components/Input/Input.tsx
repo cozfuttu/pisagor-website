@@ -14,10 +14,10 @@ const InputWrapper = styled.div<{ small?: boolean }>`
 const StyledLabel = styled.label`
 `
 
-const StyledInput = styled.input`
-  border: 4px solid ${p => p.theme.colors.secondary};
+const StyledInput = styled.input<{ wrong?: boolean }>`
+  border: 4px solid ${p => p.wrong ? p.theme.colors.fail : p.theme.colors.secondary};
   border-radius: 4px;
-  background: #0000;
+  background: ${p => p.wrong ? `${p.theme.colors.fail}33` : '#0000'};
   color: ${p => p.theme.colors.text};
   width: 100%;
   height: 100%;
@@ -26,14 +26,15 @@ const StyledInput = styled.input`
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string
   small?: boolean
-  ref?: MutableRefObject<HTMLInputElement>
+  ref?: MutableRefObject<HTMLInputElement | null>
+  wrong?: boolean
 }
 
-export const Input: React.FC<InputProps> = ({ label, ref, small, ...props }) => {
+export const Input: React.FC<InputProps> = ({ label, ref, small, wrong, ...props }) => {
   return (
     <InputWrapper small={small}>
       <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
-      <StyledInput {...props} ref={ref} />
+      <StyledInput {...props} ref={ref} wrong={wrong} />
     </InputWrapper>
   )
 }

@@ -1,7 +1,7 @@
 import { useWeb3React } from '@web3-react/core'
 import { Button } from 'components/Button'
 import { ModalContext } from 'components/context/modalContext'
-import formatAddress from 'components/helpers/formatAddress'
+import { formatAddress } from 'components/helpers/addressHelpers'
 import ConnectModal from 'components/WalletCard/ConnectModal'
 import UserPanel from 'components/WalletCard/UserPanel'
 import React, { useContext, useCallback } from 'react'

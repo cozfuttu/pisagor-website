@@ -1,7 +1,8 @@
 import { useWeb3React } from '@web3-react/core'
 import { Accordion, Button, Divider, Flex, Form, Input, Layout, Text } from 'components'
-import formatAddress from 'components/helpers/formatAddress'
-import { getContractABI } from 'helpers/contractHelpers'
+import { formatAddress } from 'components/helpers/addressHelpers'
+import { CopyIcon } from 'components/Svg/icons'
+import { getContractABI, getDeployedContract } from 'helpers/contractHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
 import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
@@ -28,6 +29,15 @@ const ContractPanel = () => {
 
     if (contractAddress && chainId) {
       try {
+        const contract = getDeployedContract(contractAddress)
+
+        // MAKING SURE USER IS ON THE SAME NETWORK WITH THE CONTRACT
+        if (contract && contract?.chainId !== chainId) {
+          console.log('0x' + contract?.chainId.toString(16))
+          //@ts-ignore
+          library.currentProvider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x' + contract?.chainId.toString(16) }] })
+        }
+
         getAbi(contractAddress, chainId)
       } catch (e: any) {
         console.log('error: ', e)
@@ -35,7 +45,7 @@ const ContractPanel = () => {
       }
     }
 
-  }, [chainId, contractAddress])
+  }, [chainId, library?.currentProvider, contractAddress])
 
   // FETCHING VIEW AND PURE FUNCTION DATA FROM CONTRACT
   useEffect(() => {
@@ -48,8 +58,7 @@ const ContractPanel = () => {
         if (abiItem.name && abiItem.inputs && abiItem.inputs.length === 0) {
           contract.methods[abiItem.name]().call({ from: account }, (err, res) => {
             if (err) return console.log('an error occured while fetching data: ', err)
-            const resFormatted = res.includes('0x') ? formatAddress(res) : res
-            setContractData((prev) => ({ ...prev, [abiItem.name!]: resFormatted }))
+            setContractData((prev) => ({ ...prev, [abiItem.name!]: res }))
           })
         }
       })
@@ -99,38 +108,58 @@ const ContractPanel = () => {
   }
 
   const viewFunctions = abi.filter((abiItem) => abiItem.stateMutability === 'view' || abiItem.stateMutability === 'pure').map((abiItem) => {
+
+    const handleCopy = () => {
+      navigator.clipboard.writeText(contractData[abiItem.name!])
+      alert('Copied address to clipboard: ' + contractData[abiItem.name!])
+    }
+
+    const isAddress = contractData[abiItem.name!]?.includes('0x')
+    const resFormatted = isAddress ? formatAddress(contractData[abiItem.name!]) : contractData[abiItem.name!]
+
     if (abiItem.inputs && abiItem.inputs.length !== 0) {
       return (
         <Accordion key={abiItem.name} header={abiItem.name}>
           <Form onSubmit={(e) => handleCall(e, abiItem.name!)}>
-            {abiItem.inputs.map((abiInput) => {
-              return <Input key={abiInput.name} label={abiInput.name || abiInput.type} name={abiInput.name} placeholder={abiInput.type} />
+            {abiItem.inputs.map((abiInput, index) => {
+              return <Input key={abiItem.name + `${index}`} label={abiInput.name || abiInput.type} name={abiInput.name} placeholder={abiInput.type} />
             })}
             <Button type="submit">Call</Button>
-            {contractData[abiItem.name!] && <Text variant='s'>Result: {contractData[abiItem.name!]}</Text>}
+            {contractData[abiItem.name!] && <Text variant='s'>Result: {resFormatted}</Text>}
           </Form>
         </Accordion >
       )
     }
+
     return (
-      <Text variant='s' key={abiItem.name} style={{ minWidth: 'fit-content' }}>{abiItem.name}:&nbsp;{contractData[abiItem.name!]}</Text>
+      <Text variant='s' key={abiItem.name} style={{ display: 'flex', alignItems: 'center' }}>{abiItem.name}:&nbsp;{resFormatted}{isAddress && <CopyIcon width={24} onClick={handleCopy} cursor='pointer' />}</Text>
     )
   })
 
   const writeFunctions = abi.filter((abiItem) => abiItem.stateMutability === 'nonpayable' || abiItem.stateMutability === 'payable').map((abiItem) => {
+
+    const handleCopy = () => {
+      navigator.clipboard.writeText(contractData[abiItem.name!])
+      alert('Copied address to clipboard: ' + contractData[abiItem.name!])
+    }
+
+    const isAddress = contractData[abiItem.name!]?.includes('0x')
+    const resFormatted = isAddress ? formatAddress(contractData[abiItem.name!]) : contractData[abiItem.name!]
+
     if (abiItem.inputs && abiItem.inputs.length !== 0) {
       return (
         <Accordion key={abiItem.name} header={abiItem.name}>
           <Form onSubmit={(e) => handleSend(e, abiItem.name!)}>
-            {abiItem.inputs.map((abiInput) => {
-              return <Input key={abiInput.name} label={abiInput.name} name={abiInput.name} placeholder={abiInput.type} />
+            {abiItem.inputs.map((abiInput, index) => {
+              return <Input key={abiInput.name + `${index}`} label={abiInput.name} name={abiInput.name} placeholder={abiInput.type} />
             })}
             <Button>Send</Button>
-            {contractData[abiItem.name!] && <Text variant='s' style={{ maxWidth: '450px', wordBreak: 'break-word' }}>Tx Hash: {contractData[abiItem.name!]}</Text>}
+            {contractData[abiItem.name!] && <Text variant='s' style={{ maxWidth: '450px', wordBreak: 'break-word', display: 'flex', alignItems: 'center' }}>Tx Hash: {resFormatted}<CopyIcon width={24} onClick={handleCopy} cursor='pointer' /></Text>}
           </Form>
         </Accordion>
       )
     }
+
     return (
       <Text variant='s' key={abiItem.name}>{abiItem.name}:</Text>
     )

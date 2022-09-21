@@ -58,7 +58,7 @@ const Deploy: React.FC = () => {
         })
 
       // SAVING THE CONTRACT ADDRESS TO LOCAL STORAGE
-      addDeployedContract(deployResult.options.address)
+      addDeployedContract(deployResult.options.address, chainId)
 
       // SAVING THE CONTRACT TO FIREBASE
       /*       addContractToUser(result.options.address, account)
