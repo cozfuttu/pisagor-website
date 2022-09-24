@@ -455,7 +455,7 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
     ) internal virtual {}
 }
 
-contract mabruh4 is ERC20('mabruh4', 'MA4') {
+contract ByeWorld is ERC20('ByeWorld', 'BYE') {
 
 /// @notice Creates `_amount` token to `_to`. Must only be called by the owner (MasterChef).
 function mint(address _to, uint256 _amount) public {

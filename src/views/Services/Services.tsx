@@ -11,8 +11,8 @@ const Services: React.FC = () => {
       <Flex flexDirection='column' flex={1} justifyContent='space-between'>
         <Text variant='xl' color='primary' bold>Blockchain Services {'&'} <b>Solutions</b></Text>
         <Divider />
-        <Text>No idea how to build web3 environment?-We’ll build one for you. We currently have the most proficient blockchain developers in our team, so we’ll build the experience you <b>exactly</b> want.</Text>
-        <Text>No idea how to build web3 environment?-We’ll build one for you. We currently have the most proficient blockchain developers in our team, so we’ll build the experience you <b>exactly</b> want.</Text>
+        <Text>Whether you are newcomer to blockchain and build from scratch or a multi-national corporation looking for growth, consulting or transformation, we deliver Pisagor Blockchain Services and flawless solutions to your business competently.</Text>
+        <Text>We are excited to serve you! Fill out the contact form and consult our team. We will assist you in all aspects and make ready made custom blockchain applications to improve your business.</Text>
         {!isXl && <Flex justifyContent='space-between' flexWrap="wrap" alignItems="center">
           <ProgressCircle number={5} textTop='years' textBottom='Experience' />
           <ProgressCircle number={20} textTop='completed' textBottom='Projects' />

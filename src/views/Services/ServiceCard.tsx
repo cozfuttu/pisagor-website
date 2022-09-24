@@ -72,8 +72,8 @@ const ServiceCard: React.FC<CardProps> = ({ type, imageUri, title, description }
       <Text color="textGray" mb={4} style={{ alignSelf: 'flex-start', fontSize: '16px' }}>{type}</Text>
       <img src={`img/${imageUri}.svg`} alt={imageUri} />
       <Text mt={1} style={{ fontSize: '16px' }}>{title}</Text>
-      <Text color='primary' style={{ fontSize: '16px' }}>{description}</Text>
-      <Button variant="secondary" mt={40} mb={16}>Learn More</Button>
+      <Text color='primary' style={{ fontSize: '16px' }} mb={32}>{description}</Text>
+      {/*       <Button variant="secondary" mt={40} mb={16}>Learn More</Button> */}
     </StyledCard>
   )
 }

@@ -1,5 +1,5 @@
 import { useWeb3React } from '@web3-react/core'
-import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox } from 'components'
+import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox, Counter } from 'components'
 import { addDeployedContract, createContract, verifyContract } from 'helpers/contractHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
 import React, { BaseSyntheticEvent, ChangeEvent, useState } from 'react'
@@ -23,14 +23,19 @@ const Deploy: React.FC = () => {
   const { account, library, chainId } = useWeb3React<Web3>()
 
   const [inputState, setInputState] = useState<ContractProps>(initialInputState)
+
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const state = e.target.type === "checkbox" ? e.target.checked : e.target.value
+
+    if (e.target.name === "transferTaxPercentage" || e.target.name === "antiWhalePercentage") {
+      if (parseInt(e.target.value) > 100 || parseInt(e.target.value) < 0) return;
+    }
+
     setInputState({
       ...inputState,
       [e.target.name]: state
     })
   }
-
 
   const handleSubmit = async (e: BaseSyntheticEvent) => {
     e.preventDefault()
@@ -82,16 +87,16 @@ const Deploy: React.FC = () => {
         <Accordion header='Advanced Options'>
           <Flex alignItems='center' gap={2}>
             <Checkbox label="Transfer Tax?" name="transferTax" onChange={handleChange} checked={inputState.transferTax} />
-            {inputState.transferTax && <Input small label="Percentage" name="transferTaxPercentage" onChange={handleChange} />}
+            {inputState.transferTax && <Counter small label="Percentage" name="transferTaxPercentage" onChange={handleChange} value={parseInt(inputState.transferTaxPercentage)} setValue={setInputState} style={{ textAlign: 'center' }} />}
           </Flex>
           <Checkbox label='Whitelisting?' name="whitelisting" onChange={handleChange} checked={inputState.whitelisting} />
           <Flex alignItems='center' gap={2}>
             <Checkbox label='Anti-Whale?' name="antiWhale" onChange={handleChange} checked={inputState.antiWhale} />
-            {inputState.antiWhale && <Input small label="Percentage" name="antiWhalePercentage" onChange={handleChange} />}
+            {inputState.antiWhale && <Counter small label="Percentage" name="antiWhalePercentage" onChange={handleChange} value={parseInt(inputState.antiWhalePercentage)} setValue={setInputState} style={{ textAlign: 'center' }} />}
           </Flex>
           <Flex alignItems='center' gap={2}>
             <Checkbox label='Limited Supply?' name="limitedSupply" onChange={handleChange} checked={inputState.limitedSupply} />
-            {inputState.limitedSupply && <Input small label="Max Supply" name="limitedSupplyAmount" onChange={handleChange} />}
+            {inputState.limitedSupply && <Input type="number" small label="Max Supply" name="limitedSupplyAmount" onChange={handleChange} value={inputState.limitedSupplyAmount} style={{ textAlign: 'center' }} />}
           </Flex>
         </Accordion>
         <Button variant='primary' type="submit">Deploy</Button>

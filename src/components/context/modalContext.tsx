@@ -6,7 +6,7 @@ interface ModalProps {
   title?: string
   details?: string
   imageUri?: string
-  customModal?: React.ReactElement
+  customModal?: React.ReactElement | null
 }
 
 const Wrapper = styled.div`
@@ -38,7 +38,7 @@ export const initialCtx = {
   title: "",
   details: "",
   imageUri: "",
-  customModal: <></>,
+  customModal: null,
   handleShow: (p: ModalProps) => { },
   handleHide: () => { },
 };
@@ -48,6 +48,7 @@ export const ModalContext = createContext(initialCtx);
 const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   const handleShow = (modalProps: ModalProps) => {
+    //@ts-ignore
     setState({ ...state, ...modalProps, isShown: true })
   }
 

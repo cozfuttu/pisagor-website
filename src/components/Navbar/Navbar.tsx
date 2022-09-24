@@ -6,6 +6,7 @@ import { Button } from '../Button'
 import { Toggle } from 'components/Toggle'
 import { Text } from 'components/Text'
 import ConnectButton from './ConnectButton'
+import { MoonIcon, SunIcon } from 'components/Svg/icons'
 
 const HeaderWrapper = styled.header`
   max-width: 85%;
@@ -104,7 +105,7 @@ const Navbar: React.FC = () => {
           <img src="/img/pisagor_logo.webp" alt="Pisagor Logo" style={{ height: '10rem' }} />
         </Link>
         <LogoText color='primary'>Pisagor</LogoText>
-        <Toggle isActive={colors.id === 'dark'} onToggle={setTheme} />
+        {colors.id === 'dark' ? <MoonIcon onClick={setTheme} width={48} /> : <SunIcon onClick={setTheme} width={48} />}
       </Logo>
       <Menu isOpen={menuOpen}>
         <MobileMenuContainer>
