@@ -6,7 +6,7 @@ export const createContract = async (
   contractProps: ContractProps,
   account: string
 ) => {
-  const { data } = await axios.post("/api/createContract", {
+  const { data } = await axios.post("/api/contracts/erc20/createContract", {
     ...contractProps,
     account,
   });
@@ -14,14 +14,21 @@ export const createContract = async (
 };
 
 export const verifyContract = async (contractAddress: string, chainId: number, account: string, contractName: string) => {
-  const { data } = await axios.post("/api/verifyContract", {
+  const { data } = await axios.post("/api/contracts/erc20/verifyContract", {
     contractAddress, chainId, account, contractName
   });
   return { verifyResult: data.verifyResult };
 }
 
+export const getVerifyStatus = async (chainId: number, guid: string) => {
+  const { data } = await axios.post("/api/contracts/erc20/verifyStatus", {
+    chainId, guid
+  });
+  return { verifyStatResult: data.verifyStatResult };
+}
+
 export const getContractABI = async (contractAddress: string, chainId: number) => {
-  const { data, status } = await axios.post("/api/getContractABI", {
+  const { data, status } = await axios.post("/api/contracts/erc20/getContractABI", {
     contractAddress, chainId
   }).catch(e => { console.log('e: ', e); return { data: e.response.data, status: e.response.status } });
   return { abiResult: data.abiResult, status };
