@@ -1,5 +1,6 @@
 const { default: axios } = require("axios");
 const fs = require("fs");
+const path = require("path");
 const solc = require("solc");
 const { getApiEndpointFromChainId } = require("../../helpers/chainHelpers");
 
@@ -18,21 +19,27 @@ exports.createContract = (req, res, next) => {
   } = req.body;
 
   const erc20Library = fs
-    .readFileSync("./server/contracts/erc20.sol")
+    .readFileSync(
+      path.join(path.dirname(require.main.filename), "contracts", "erc20.sol")
+    )
     .toString();
 
   // CREATING THE .SOL FILE
-  const path = `./server/contracts/${account}.sol`;
+  const contractFilePath = path.join(
+    path.dirname(require.main.filename),
+    "contracts",
+    `${account}.sol`
+  );
 
   const contract = `contract ${name} is ERC20('${name}', '${symbol.toUpperCase()}') {\n\n/// @notice Creates \`_amount\` token to \`_to\`. Must only be called by the owner (MasterChef).\nfunction mint(address _to, uint256 _amount) public {\n_mint(_to, _amount);\n}\n}`;
 
   const code = erc20Library + "\n\n" + contract;
 
-  fs.writeFileSync(path, code, {}, (err) => {
+  fs.writeFileSync(contractFilePath, code, {}, (err) => {
     console.log("an error occured while writing to file: ", err);
   });
 
-  const fileContent = fs.readFileSync(path).toString();
+  const fileContent = fs.readFileSync(contractFilePath).toString();
 
   // COMPILING THE .SOL FILE
   const input = {
@@ -73,7 +80,11 @@ exports.verifyContract = async (req, res) => {
 
   console.log("endpoint: ", endpoint, "apikey: ", apiKey);
 
-  const contractFilePath = `./server/contracts/${account}.sol`;
+  const contractFilePath = path.join(
+    path.dirname(require.main.filename),
+    "contracts",
+    `${account}.sol`
+  );
   const contractCode = fs.readFileSync(contractFilePath).toString();
 
   try {
