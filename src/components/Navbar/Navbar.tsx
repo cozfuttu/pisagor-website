@@ -33,7 +33,7 @@ const Menu = styled.nav<{ isOpen: boolean }>`
   }
 `
 
-const MobileMenuContainer = styled.div`
+const MenuContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 4.8rem;
@@ -65,7 +65,6 @@ const MobileMenuIcon = styled.div`
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 3.2rem;
     height: 3.2rem;
     padding: 0.5rem;
     z-index: 10;
@@ -74,7 +73,7 @@ const MobileMenuIcon = styled.div`
   & > div {
     height: 3px;
     background: #fffc;
-    width: 100%;
+    width: 3.2rem;
   }
 `
 
@@ -93,6 +92,13 @@ const LogoText = styled(Text)`
   }
 `
 
+const OnlyMobile = styled.div`
+  display: none;
+  ${p => p.theme.mediaQueries.m} {
+    display: block;
+  }
+`
+
 const Navbar: React.FC = () => {
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -108,7 +114,7 @@ const Navbar: React.FC = () => {
         {colors.id === 'dark' ? <MoonIcon onClick={setTheme} width={48} /> : <SunIcon onClick={setTheme} width={48} />}
       </Logo>
       <Menu isOpen={menuOpen}>
-        <MobileMenuContainer>
+        <MenuContainer>
           <Link to="/" isActive={pathname === '/'}>
             Home
           </Link>
@@ -121,11 +127,14 @@ const Navbar: React.FC = () => {
           <Link to="/about" isActive={pathname === '/about'}>
             About Us
           </Link>
-        </MobileMenuContainer>
+        </MenuContainer>
       </Menu>
+      <OnlyMobile>
+        <ConnectButton />
+      </OnlyMobile>
       <ContactButtonContainer>
         <Link to="/contact"><Button>Contact</Button></Link>
-        <ConnectButton />
+        <ConnectButton style={{ width: '100%' }} />
       </ContactButtonContainer>
       <MobileMenuIcon onClick={() => setMenuOpen((prev) => !prev)}>
         <div />

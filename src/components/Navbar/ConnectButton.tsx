@@ -4,9 +4,9 @@ import { ModalContext } from 'components/context/modalContext'
 import { formatAddress } from 'components/helpers/addressHelpers'
 import ConnectModal from 'components/WalletCard/ConnectModal'
 import UserPanel from 'components/WalletCard/UserPanel'
-import React, { useContext, useCallback } from 'react'
+import React, { useContext, useCallback, ButtonHTMLAttributes } from 'react'
 
-const ConnectButton = () => {
+const ConnectButton: React.FC<ButtonHTMLAttributes<HTMLButtonElement>> = ({ ...props }) => {
   const { account } = useWeb3React()
   const { handleShow, handleHide } = useContext(ModalContext)
 
@@ -19,7 +19,7 @@ const ConnectButton = () => {
   }, [handleShow, handleHide])
 
   return (
-    <Button variant='secondary' onClick={account ? showUserPanel : showConnectModal}>{account ? formatAddress(account) : 'Connect'}</Button>
+    <Button variant='secondary' onClick={account ? showUserPanel : showConnectModal} {...props}>{account ? formatAddress(account) : 'Connect'}</Button>
   )
 }
 

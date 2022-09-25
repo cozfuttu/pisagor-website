@@ -17,7 +17,16 @@ const Body = styled.div`
   width: 100%;
   justify-content: flex-start;
   align-items: flex-start;
+  gap: 3rem;
+`
+
+const Contracts = styled.div`
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
 `
 
 interface Props {
@@ -58,33 +67,35 @@ const UserPanel: React.FC<Props> = ({ onDismiss }) => {
       <Text>Panel</Text>
       <Body>
         <Text>Contracts</Text>
-        {contracts ?
-          contracts.map((contract) => {
+        <Contracts>
+          {contracts ?
+            contracts.map((contract) => {
 
-            const handleDelete = () => {
-              deleteContract(contract.address)
-              setContracts((prev) => prev!.filter((c) => c.address !== contract.address))
-            }
+              const handleDelete = () => {
+                deleteContract(contract.address)
+                setContracts((prev) => prev!.filter((c) => c.address !== contract.address))
+              }
 
-            const handleCopy = () => {
-              navigator.clipboard.writeText(contract.address)
-              alert('Copied address to clipboard: ' + contract.address)
-            }
+              const handleCopy = () => {
+                navigator.clipboard.writeText(contract.address)
+                alert('Copied address to clipboard: ' + contract.address)
+              }
 
-            return (
-              <Flex key={contract.address} alignItems='center' gap={1}>
-                <Link to={`/contracts/${contract.address}`}>
-                  {formatAddress(contract.address)}
-                </Link>
-                <Text variant='s'>{'(chainId: '}{contract.chainId}{')'}</Text>
-                <CopyIcon width={24} onClick={handleCopy} cursor='pointer' />
-                <DeleteIcon width={24} onClick={handleDelete} cursor='pointer' />
-              </Flex>
-            )
-          })
-          :
-          <Text>You don't have any contracts deployed.</Text>
-        }
+              return (
+                <Flex key={contract.address} alignItems='center' gap={1}>
+                  <Link to={`/contracts/${contract.address}`}>
+                    {formatAddress(contract.address)}
+                  </Link>
+                  <Text variant='s'>{'(chainId: '}{contract.chainId}{')'}</Text>
+                  <CopyIcon width={24} onClick={handleCopy} cursor='pointer' />
+                  <DeleteIcon width={24} onClick={handleDelete} cursor='pointer' />
+                </Flex>
+              )
+            })
+            :
+            <Text>You don't have any contracts deployed.</Text>
+          }
+        </Contracts>
         <Input label="Contract Address" onChange={handleChange} value={inputVal} wrong={wrong} />
         <Button onClick={handleAdd}>Add</Button>
         <Text variant='s'>Make sure the contract is verified and you're on the same network while adding a new address!</Text>

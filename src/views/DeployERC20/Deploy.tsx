@@ -1,8 +1,8 @@
 import { useWeb3React } from '@web3-react/core'
-import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox, Counter } from 'components'
-import { addDeployedContract, createContract, verifyContract } from 'helpers/contractHelpers'
+import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox, Counter, Link } from 'components'
+import { addDeployedContract, createContract, getVerifyStatus, verifyContract } from 'helpers/contractHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
-import React, { BaseSyntheticEvent, ChangeEvent, useState } from 'react'
+import React, { BaseSyntheticEvent, ChangeEvent, useEffect, useState } from 'react'
 import { ContractProps } from 'types/ContractProps'
 import Web3 from 'web3'
 
@@ -23,6 +23,8 @@ const Deploy: React.FC = () => {
   const { account, library, chainId } = useWeb3React<Web3>()
 
   const [inputState, setInputState] = useState<ContractProps>(initialInputState)
+  const [deployState, setDeployState] = useState('')
+  const [verifiedContractAddress, setVerifiedContractAddress] = useState('')
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const state = e.target.type === "checkbox" ? e.target.checked : e.target.value
@@ -50,17 +52,18 @@ const Deploy: React.FC = () => {
         if (err) console.log('an error occured while deploying: ', err)
         else return res
       })
-        /*       .on('transactionHash', async () => {
-                handleShow({customModal: <DeployStatusModal status='pending' />})
-              }) */
         .on('confirmation', async (confirmationNumber, receipt) => {
           // WAITING UNTIL TRANSACTION STATUS IS SUCCESSFUL
-          if (confirmationNumber === 3) {
+          if (confirmationNumber === 5) {
             // VERIFYING THE CONTRACT
             const verifyResult = await verifyContract(receipt.contractAddress!, chainId, account, inputState.name)
             console.log('verifyResult: ', verifyResult)
+            setDeployState('Verify Successful!')
+            setVerifiedContractAddress(receipt.contractAddress!)
           }
         })
+
+      setDeployState('Deployed successfully, awaiting verify... (Estimated time: 60 seconds)')
 
       // SAVING THE CONTRACT ADDRESS TO LOCAL STORAGE
       addDeployedContract(deployResult.options.address, chainId)
@@ -100,6 +103,8 @@ const Deploy: React.FC = () => {
           </Flex>
         </Accordion>
         <Button variant='primary' type="submit">Deploy</Button>
+        {deployState && <Text variant='s'>{deployState}</Text>}
+        {verifiedContractAddress && <Link to={`/contracts/${verifiedContractAddress}`} style={{ fontSize: '2.4rem' }}>Go to my panel</Link>}
       </Form>
     </Layout>
   )
