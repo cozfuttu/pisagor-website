@@ -190,7 +190,7 @@ export const Counter: React.FC<CounterProps> = ({ label, value, setValue, leftDi
       <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
       <CounterWrapper>
         <StyledCounterButton position="left" disabled={leftDisabled || leftDisabledState} onClick={handleDecrement}>-</StyledCounterButton>
-        <input type="number" value={value.toString()} {...props} min={minValue} max="100" />
+        <input type="number" value={value.toString()} {...props} min={minValue} />
         <StyledCounterButton position="right" disabled={rightDisabled || rightDisabledState} onClick={handleIncrement}>+</StyledCounterButton>
       </CounterWrapper>
     </InputWrapper>
