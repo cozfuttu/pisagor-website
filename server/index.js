@@ -15,4 +15,9 @@ app.use("/", express.static(path.join(__dirname, "..", "build")));
 
 app.use("/api", apiRoutes);
 
-app.listen(port, () => console.log(`Listening port ${port}`));
+app.listen(port, () =>
+  console.log(
+    `Listening port ${port} and path to build is: ` +
+      path.join(__dirname, "..", "build")
+  )
+);
