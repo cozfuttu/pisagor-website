@@ -105,6 +105,83 @@ abstract contract Context {
     }
 }
 
+/**
+ * @dev Contract module which provides a basic access control mechanism, where
+ * there is an account (an owner) that can be granted exclusive access to
+ * specific functions.
+ *
+ * By default, the owner account will be the one that deploys the contract. This
+ * can later be changed with {transferOwnership}.
+ *
+ * This module is used through inheritance. It will make available the modifier
+ * `onlyOwner`, which can be applied to your functions to restrict their use to
+ * the owner.
+ */
+abstract contract Ownable is Context {
+    address private _owner;
+
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+    /**
+     * @dev Initializes the contract setting the deployer as the initial owner.
+     */
+    constructor() {
+        _transferOwnership(_msgSender());
+    }
+
+    /**
+     * @dev Throws if called by any account other than the owner.
+     */
+    modifier onlyOwner() {
+        _checkOwner();
+        _;
+    }
+
+    /**
+     * @dev Returns the address of the current owner.
+     */
+    function owner() public view virtual returns (address) {
+        return _owner;
+    }
+
+    /**
+     * @dev Throws if the sender is not the owner.
+     */
+    function _checkOwner() internal view virtual {
+        require(owner() == _msgSender(), "Ownable: caller is not the owner");
+    }
+
+    /**
+     * @dev Leaves the contract without owner. It will not be possible to call
+     * `onlyOwner` functions anymore. Can only be called by the current owner.
+     *
+     * NOTE: Renouncing ownership will leave the contract without an owner,
+     * thereby removing any functionality that is only available to the owner.
+     */
+    function renounceOwnership() public virtual onlyOwner {
+        _transferOwnership(address(0));
+    }
+
+    /**
+     * @dev Transfers ownership of the contract to a new account (`newOwner`).
+     * Can only be called by the current owner.
+     */
+    function transferOwnership(address newOwner) public virtual onlyOwner {
+        require(newOwner != address(0), "Ownable: new owner is the zero address");
+        _transferOwnership(newOwner);
+    }
+
+    /**
+     * @dev Transfers ownership of the contract to a new account (`newOwner`).
+     * Internal function without access restriction.
+     */
+    function _transferOwnership(address newOwner) internal virtual {
+        address oldOwner = _owner;
+        _owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
+}
+
 contract ERC20 is Context, IERC20, IERC20Metadata {
     mapping(address => uint256) private _balances;
 
@@ -455,10 +532,63 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
     ) internal virtual {}
 }
 
-contract ByeWorld is ERC20('ByeWorld', 'BYE') {
+contract HeyGurl5 is ERC20, Ownable {
 
-/// @notice Creates `_amount` token to `_to`. Must only be called by the owner (MasterChef).
-function mint(address _to, uint256 _amount) public {
-_mint(_to, _amount);
-}
+	constructor(uint256 _maxSupply, uint16 _maxTransferPercentage) ERC20("HeyGurl5","HEY5") {
+		MAX_SUPPLY = _maxSupply;
+
+		if(_maxTransferPercentage > 10000) revert("Value must be 10000 or less!");
+		maxTransferPercentage = _maxTransferPercentage;
+	}
+
+	function burn(uint256 amount) public {
+		_burn(msg.sender, amount);
+	}
+
+	// ======== MAX SUPPLY ========
+
+	uint256 public immutable MAX_SUPPLY;
+
+	function mint(address to, uint256 amount) external onlyOwner {
+		if(totalSupply() + amount > MAX_SUPPLY){
+			amount = MAX_SUPPLY - totalSupply();
+		}
+
+		_mint(to, amount);
+	}
+
+	// ======== ANTI WHALE ========
+
+	uint16 public maxTransferPercentage;
+
+	mapping (address => bool) private antiWhaleWhitelist;
+
+	error AntiWhale();
+
+	function setMaxTransferPercentage(uint16 percentage) external onlyOwner {
+		if(percentage > 10000) revert("Value must be 10000 or less!");
+		maxTransferPercentage = percentage;
+	}
+
+	function setAntiWhaleWhitelist(address user, bool status) external onlyOwner {
+		antiWhaleWhitelist[user] = status;
+	}
+
+	function getMaxTransferAmount() public view returns(uint256 maxTransferAmount){
+		maxTransferAmount = totalSupply() * maxTransferPercentage / 10000;
+	}
+
+	function getAntiWhaleWhitelist(address user) public view returns(bool){
+		return antiWhaleWhitelist[user];
+	}
+
+	function _beforeTokenTransfer(
+		address from,
+		address to,
+		uint256 amount
+	) internal virtual override {
+		if(from == address(0) || to == address(0)) return;
+		if(getAntiWhaleWhitelist(from) || getAntiWhaleWhitelist(to)) return;
+		if(amount > getMaxTransferAmount()) revert AntiWhale();
+	}
 }

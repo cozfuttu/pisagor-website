@@ -16,10 +16,10 @@ const InputWrapper = styled.div<{ small?: boolean }>`
 const StyledLabel = styled.label`
 `
 
-const StyledInput = styled.input<{ wrong?: boolean }>`
-  border: 4px solid ${p => p.wrong ? p.theme.colors.fail : p.theme.colors.secondary};
+const StyledInput = styled.input<{ wrong?: boolean, right?: boolean }>`
+  border: 4px solid ${p => p.wrong ? p.theme.colors.fail : p.right ? p.theme.colors.success : p.theme.colors.secondary};
   border-radius: 4px;
-  background: ${p => p.wrong ? `${p.theme.colors.fail}33` : '#0000'};
+  background: ${p => p.wrong ? `${p.theme.colors.fail}33` : p.right ? `${p.theme.colors.success}33` : '#0000'};
   color: ${p => p.theme.colors.text};
   width: 100%;
   height: 100%;
@@ -30,13 +30,14 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   small?: boolean
   ref?: MutableRefObject<HTMLInputElement | null>
   wrong?: boolean
+  right?: boolean
 }
 
-export const Input: React.FC<InputProps> = ({ label, ref, small, wrong, ...props }) => {
+export const Input: React.FC<InputProps> = ({ label, ref, small, wrong, right, ...props }) => {
   return (
     <InputWrapper small={small}>
       <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
-      <StyledInput {...props} ref={ref} wrong={wrong} />
+      <StyledInput {...props} ref={ref} wrong={wrong} right={right} />
     </InputWrapper>
   )
 }
@@ -186,12 +187,12 @@ export const Counter: React.FC<CounterProps> = ({ label, value, setValue, leftDi
   }, [value, maxValue, minValue])
 
   return (
-    <InputWrapper>
+    <InputWrapper style={{ width: 'auto', minWidth: 'auto' }}>
       <StyledLabel htmlFor={props.id}>{label}</StyledLabel>
       <CounterWrapper>
-        <StyledCounterButton position="left" disabled={leftDisabled || leftDisabledState} onClick={handleDecrement}>-</StyledCounterButton>
+        <StyledCounterButton type="button" position="left" disabled={leftDisabled || leftDisabledState} onClick={handleDecrement}>-</StyledCounterButton>
         <input type="number" value={value.toString()} {...props} min={minValue} />
-        <StyledCounterButton position="right" disabled={rightDisabled || rightDisabledState} onClick={handleIncrement}>+</StyledCounterButton>
+        <StyledCounterButton type="button" position="right" disabled={rightDisabled || rightDisabledState} onClick={handleIncrement}>+</StyledCounterButton>
       </CounterWrapper>
     </InputWrapper>
   )

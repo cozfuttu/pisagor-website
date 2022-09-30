@@ -13,9 +13,9 @@ export const createContract = async (
   return { bytecode: data.bytecode, abi: data.abi };
 };
 
-export const verifyContract = async (contractAddress: string, chainId: number, account: string, contractName: string) => {
+export const verifyContract = async (contractAddress: string, chainId: number, account: string, contractName: string, contractArgumentsEncoded: string) => {
   const { data } = await axios.post("/api/contracts/erc20/verifyContract", {
-    contractAddress, chainId, account, contractName
+    contractAddress, chainId, account, contractName, contractArgumentsEncoded
   });
   return { verifyResult: data.verifyResult };
 }

@@ -1,8 +1,9 @@
 import { useWeb3React } from '@web3-react/core'
+import BigNumber from 'bignumber.js'
 import { Button, Flex, Form, Input, Layout, Text, Divider, Accordion, Checkbox, Counter, Link } from 'components'
-import { addDeployedContract, createContract, getVerifyStatus, verifyContract } from 'helpers/contractHelpers'
+import { addDeployedContract, createContract, verifyContract } from 'helpers/contractHelpers'
 import useBreakpoints from 'hooks/useBreakpoints'
-import React, { BaseSyntheticEvent, ChangeEvent, useEffect, useState } from 'react'
+import React, { BaseSyntheticEvent, ChangeEvent, useState } from 'react'
 import { ContractProps } from 'types/ContractProps'
 import Web3 from 'web3'
 
@@ -41,24 +42,33 @@ const Deploy: React.FC = () => {
 
   const handleSubmit = async (e: BaseSyntheticEvent) => {
     e.preventDefault()
+    console.log(e)
     if (account && library && chainId) {
 
-      // CREATING THE SOL FILE IN THE BACKEND
+      // CREATING THE .SOL FILE IN THE BACKEND
       const { bytecode, abi } = await createContract(inputState, account)
+
+      // CONTRACT INSTANTIATION
       const contract = new library.eth.Contract(abi)
 
+      // ENCODING THE ARGUMENTS
+      const contractArguments = [inputState.limitedSupply && new BigNumber(inputState.limitedSupplyAmount).times(1e18).toFixed(), inputState.antiWhale && new BigNumber(inputState.antiWhalePercentage).times(100).toFixed()].filter(Boolean)
+      const contractArgumentTypes = [inputState.limitedSupply && 'uint256', inputState.antiWhale && 'uint16'].filter(Boolean)
+      const contractArgumentsEncoded = library.eth.abi.encodeParameters(contractArgumentTypes, contractArguments).replace('0x', '')
+      console.log(contractArgumentsEncoded)
+
       // DEPLOYING THE CONTRACT WITH BYTECODE
-      const deployResult = await contract.deploy({ data: bytecode }).send({ from: account }, (err, res) => {
+      const deployResult = await contract.deploy({ data: bytecode, arguments: contractArguments }).send({ from: account }, (err, res) => {
         if (err) console.log('an error occured while deploying: ', err)
         else return res
       })
         .on('confirmation', async (confirmationNumber, receipt) => {
-          // WAITING UNTIL TRANSACTION STATUS IS SUCCESSFUL
-          if (confirmationNumber === 5) {
+          // WAITING UNTIL TRANSACTION STATUS IS SUCCESSFUL (The confirmation number is estimated.)
+          if (confirmationNumber === 4) {
             // VERIFYING THE CONTRACT
-            const verifyResult = await verifyContract(receipt.contractAddress!, chainId, account, inputState.name)
+            const verifyResult = await verifyContract(receipt.contractAddress!, chainId, account, inputState.name, contractArgumentsEncoded)
             console.log('verifyResult: ', verifyResult)
-            setDeployState('Verify Successful!')
+            setDeployState('Verify Successful! Please note down your address: ' + receipt.contractAddress!)
             setVerifiedContractAddress(receipt.contractAddress!)
           }
         })
@@ -84,15 +94,10 @@ const Deploy: React.FC = () => {
           and efficiency to projects with highly skilled and experienced team. </Text>
       </Flex>
       <Divider vertical={!isM} fullWidth={isM} />
-      <Form onSubmit={handleSubmit} /* action="https://formsubmit.co/e0be9defe942066c213071f250852188" method="POST" */>
+      <Form onSubmit={handleSubmit}>
         <Input label="Name *" name="name" id="name" placeholder='Pisagor Token' onChange={handleChange} value={inputState.name} required />
         <Input label="Symbol *" name="symbol" id="symbol" placeholder='PISA' onChange={handleChange} value={inputState.symbol} required />
         <Accordion header='Advanced Options'>
-          <Flex alignItems='center' gap={2}>
-            <Checkbox label="Transfer Tax?" name="transferTax" onChange={handleChange} checked={inputState.transferTax} />
-            {inputState.transferTax && <Counter small label="Percentage" name="transferTaxPercentage" onChange={handleChange} value={parseInt(inputState.transferTaxPercentage)} setValue={setInputState} style={{ textAlign: 'center' }} />}
-          </Flex>
-          <Checkbox label='Whitelisting?' name="whitelisting" onChange={handleChange} checked={inputState.whitelisting} />
           <Flex alignItems='center' gap={2}>
             <Checkbox label='Anti-Whale?' name="antiWhale" onChange={handleChange} checked={inputState.antiWhale} />
             {inputState.antiWhale && <Counter small label="Percentage" name="antiWhalePercentage" onChange={handleChange} value={parseInt(inputState.antiWhalePercentage)} setValue={setInputState} style={{ textAlign: 'center' }} />}

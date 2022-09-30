@@ -31,7 +31,41 @@ exports.createContract = (req, res, next) => {
     `${account}.sol`
   );
 
-  const contract = `contract ${name} is ERC20('${name}', '${symbol.toUpperCase()}') {\n\n/// @notice Creates \`_amount\` token to \`_to\`. Must only be called by the owner (MasterChef).\nfunction mint(address _to, uint256 _amount) public {\n_mint(_to, _amount);\n}\n}`;
+  const constructorParamsStr = [
+    limitedSupply && "uint256 _maxSupply",
+    antiWhale && "uint16 _maxTransferPercentage",
+  ]
+    .filter(Boolean)
+    .join(", "); // Expected result = 'uint256 _maxSupply, uint16 _maxTransferPercentage'
+
+  const constructorBodyStr = [
+    limitedSupply && "MAX_SUPPLY = _maxSupply;",
+    antiWhale &&
+      'if(_maxTransferPercentage > 10000) revert("Value must be 10000 or less!");\n\t\tmaxTransferPercentage = _maxTransferPercentage;',
+  ]
+    .filter(Boolean)
+    .join("\n\n\t\t");
+
+  const constructorStr = `constructor(${constructorParamsStr}) ERC20("${name}","${symbol.toUpperCase()}") {\n\t\t${constructorBodyStr}\n\t}`;
+
+  const contractBody = [
+    "function burn(uint256 amount) public {\n\t\t_burn(msg.sender, amount);\n\t}",
+    limitedSupply &&
+      "// ======== MAX SUPPLY ========\n\n\tuint256 public immutable MAX_SUPPLY;",
+    `function mint(address to, uint256 amount) external onlyOwner {\n\t\t${
+      limitedSupply
+        ? "if(totalSupply() + amount > MAX_SUPPLY){\n\t\t\tamount = MAX_SUPPLY - totalSupply();\n\t\t}\n\n\t\t"
+        : ""
+    }_mint(to, amount);\n\t}`,
+    antiWhale &&
+      `// ======== ANTI WHALE ========\n\n\tuint16 public maxTransferPercentage;\n\n\tmapping (address => bool) private antiWhaleWhitelist;\n\n\terror AntiWhale();\n\n\tfunction setMaxTransferPercentage(uint16 percentage) external onlyOwner {\n\t\tif(percentage > 10000) revert("Value must be 10000 or less!");\n\t\tmaxTransferPercentage = percentage;\n\t}\n\n\tfunction setAntiWhaleWhitelist(address user, bool status) external onlyOwner {\n\t\tantiWhaleWhitelist[user] = status;\n\t}\n\n\tfunction getMaxTransferAmount() public view returns(uint256 maxTransferAmount){\n\t\tmaxTransferAmount = totalSupply() * maxTransferPercentage / 10000;\n\t}\n\n\tfunction getAntiWhaleWhitelist(address user) public view returns(bool){\n\t\treturn antiWhaleWhitelist[user];\n\t}`,
+    antiWhale &&
+      `function _beforeTokenTransfer(\n\t\taddress from,\n\t\taddress to,\n\t\tuint256 amount\n\t) internal virtual override {\n\t\tif(from == address(0) || to == address(0)) return;\n\t\tif(getAntiWhaleWhitelist(from) || getAntiWhaleWhitelist(to)) return;\n\t\tif(amount > getMaxTransferAmount()) revert AntiWhale();\n\t}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n\t");
+
+  const contract = `contract ${name} is ERC20, Ownable {\n\n\t${constructorStr}\n\n\t${contractBody}\n}`;
 
   const code = erc20Library + "\n\n" + contract;
 
@@ -75,7 +109,13 @@ exports.createContract = (req, res, next) => {
 };
 
 exports.verifyContract = async (req, res) => {
-  const { contractAddress, chainId, account, contractName } = req.body;
+  const {
+    contractAddress,
+    chainId,
+    account,
+    contractName,
+    contractArgumentsEncoded,
+  } = req.body;
   const { endpoint, apiKey } = getApiEndpointFromChainId(chainId);
 
   console.log("endpoint: ", endpoint, "apikey: ", apiKey);
@@ -88,32 +128,41 @@ exports.verifyContract = async (req, res) => {
   const contractCode = fs.readFileSync(contractFilePath).toString();
 
   try {
-    const verifyResult = await axios.post(
-      endpoint,
-      new URLSearchParams({
-        apikey: apiKey,
-        module: "contract",
-        action: "verifysourcecode",
-        contractaddress: contractAddress,
-        sourceCode: contractCode,
-        codeformat: "solidity-single-file",
-        contractname: contractName,
-        compilerversion: "v0.8.17+commit.8df45f5f",
-        optimizationUsed: "0",
-        licenseType: "3",
-      })
-    );
+    // Fallback in case contract is not found on the scanner, this ensures that the contract is deployed (transaction not pending) on the scanner.
+    let submitted = false;
+    while (!submitted) {
+      var verifyResult = await axios.post(
+        endpoint,
+        new URLSearchParams({
+          apikey: apiKey,
+          module: "contract",
+          action: "verifysourcecode",
+          contractaddress: contractAddress,
+          sourceCode: contractCode,
+          codeformat: "solidity-single-file",
+          contractname: contractName,
+          compilerversion: "v0.8.17+commit.8df45f5f",
+          optimizationUsed: "0",
+          licenseType: "3",
+          constructorArguements: contractArgumentsEncoded,
+        })
+      );
 
-    console.log("verifyResult: ", verifyResult.data);
+      console.log("verifyResult: ", verifyResult.data);
 
-    try {
-      fs.unlink(contractFilePath, (err) => {
-        if (err) console.log("an error occured while deleting file: ", err);
-        console.log("File deleted!");
-      });
-    } catch (e) {
-      console.log("an error occured while deleting file (on catch): ", err);
+      if (verifyResult.data.result.startsWith("Unable to locate"))
+        new Promise((resolve) => setTimeout(resolve, 5000));
+      else submitted = true;
     }
+
+    /*     try {
+        fs.unlink(contractFilePath, (err) => {
+          if (err) console.log("an error occured while deleting file: ", err);
+          console.log("File deleted!");
+        });
+      } catch (e) {
+        console.log("an error occured while deleting file (on catch): ", err);
+      } */
 
     let verified = false;
 
