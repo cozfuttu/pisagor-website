@@ -12,7 +12,7 @@ const StyledButton = styled.button<ButtonProps>`
   box-shadow: 0px 2px 4px 4px rgba(74, 60, 148, 0.5);
   border-radius: 4px;
   border-image: ${p => p.variant === 'secondary' ? p.theme.gradients.primaryGradient : 'none'} 1;
-  padding: 1.2rem 3rem;
+  padding: ${p => p.small ? '0.6rem 1.5rem' : '1.2rem 3rem'};
   font-weight: bold;
   font-size: 1.6rem;
   color: #fffc;

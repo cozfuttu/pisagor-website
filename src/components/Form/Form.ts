@@ -5,9 +5,7 @@ const StyledForm = styled.form`
   flex-direction: column;
   align-items: flex-start;
   gap: 2rem;
-  flex: 0.6;
   max-width: 35%;
-  min-width: 250px;
 
   & > button {
     align-self: flex-start;

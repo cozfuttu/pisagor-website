@@ -42,7 +42,7 @@ const Deploy: React.FC = () => {
 
   const handleSubmit = async (e: BaseSyntheticEvent) => {
     e.preventDefault()
-    console.log(e)
+    setDeployState('')
     if (account && library && chainId) {
 
       // CREATING THE .SOL FILE IN THE BACKEND
@@ -55,7 +55,7 @@ const Deploy: React.FC = () => {
       const contractArguments = [inputState.limitedSupply && new BigNumber(inputState.limitedSupplyAmount).times(1e18).toFixed(), inputState.antiWhale && new BigNumber(inputState.antiWhalePercentage).times(100).toFixed()].filter(Boolean)
       const contractArgumentTypes = [inputState.limitedSupply && 'uint256', inputState.antiWhale && 'uint16'].filter(Boolean)
       const contractArgumentsEncoded = library.eth.abi.encodeParameters(contractArgumentTypes, contractArguments).replace('0x', '')
-      console.log(contractArgumentsEncoded)
+      setDeployState('Deploying your contract...')
 
       // DEPLOYING THE CONTRACT WITH BYTECODE
       const deployResult = await contract.deploy({ data: bytecode, arguments: contractArguments }).send({ from: account }, (err, res) => {
@@ -81,6 +81,8 @@ const Deploy: React.FC = () => {
       // SAVING THE CONTRACT TO FIREBASE
       /*       addContractToUser(result.options.address, account)
             addContract(result.options.address, inputState) */
+    } else {
+      setDeployState('Please connect your wallet first.')
     }
   }
 

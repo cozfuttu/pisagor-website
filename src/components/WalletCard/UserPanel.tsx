@@ -102,8 +102,8 @@ const UserPanel: React.FC<Props> = ({ onDismiss }) => {
                     {formatAddress(contract.address)}
                   </Link>
                   <Text variant='s'>{'(chainId: '}{contract.chainId}{')'}</Text>
-                  <CopyIcon width={24} onClick={handleCopy} cursor='pointer' />
-                  <DeleteIcon width={24} onClick={handleDelete} cursor='pointer' />
+                  <CopyIcon width={24} onClick={handleCopy} />
+                  <DeleteIcon width={24} onClick={handleDelete} />
                 </Flex>
               )
             })

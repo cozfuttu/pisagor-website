@@ -4,6 +4,8 @@ import initializeFirebase from 'helpers/initializeFirebase';
 import { useEagerConnect } from 'hooks/useEagerConnect';
 import { Loader } from 'components';
 
+import 'tippy.js/dist/tippy.css'
+
 const Home = lazy(() => import('./views/Home'))
 const Services = lazy(() => import('./views/Services'))
 const Projects = lazy(() => import('./views/Projects'))

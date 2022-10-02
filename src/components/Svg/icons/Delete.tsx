@@ -4,7 +4,7 @@ import { SvgProps } from '../types'
 
 const Icon: React.FC<SvgProps> = (props) => {
   return (
-    <Svg viewBox="0 0 32 32" {...props} fill="#3681AA">
+    <Svg viewBox="0 0 32 32" {...props} fill="#3681AA" cursor="pointer">
       <g transform="translate(0.000000,32.000000) scale(0.100000,-0.100000)"
         fill="#aa3636" stroke="none">
         <path d="M115 311 c-7 -13 -8 -12 45 -13 22 -1 41 3 43 8 3 13 -80 17 -88 5z" />

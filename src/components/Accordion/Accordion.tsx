@@ -1,5 +1,7 @@
+import { InfoIcon } from 'components/Svg/icons'
 import React, { PropsWithChildren, useState } from 'react'
 import styled from 'styled-components'
+import Tippy from '@tippyjs/react'
 
 const Wrapper = styled.div`
   display: flex;
@@ -29,11 +31,16 @@ const Body = styled.div<{ open: boolean }>`
   gap: 3.6rem;
 `
 
-const Accordion: React.FC<PropsWithChildren<any> & { header: string }> = ({ header, children }) => {
+interface AccordionProps {
+  header: string;
+  tooltip?: string;
+}
+
+const Accordion: React.FC<PropsWithChildren<AccordionProps>> = ({ header, tooltip, children }) => {
   const [open, setOpen] = useState(false)
   return (
     <Wrapper>
-      <Header onClick={() => setOpen(prev => !prev)} open={open}>{header} <div>&#9662;</div></Header>
+      <Header onClick={() => setOpen(prev => !prev)} open={open}>{header} <div>&#9662;</div>{tooltip && <Tippy content={tooltip}><span><InfoIcon width={24} /></span></Tippy>}</Header>
       <Body open={open}>
         {children}
       </Body>

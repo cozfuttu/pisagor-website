@@ -6,6 +6,7 @@ export type ButtonVariants = "primary" | "secondary";
 
 export interface ButtonProps extends SpaceProps {
   variant?: ButtonVariants;
+  small?: boolean;
   children: ReactNode;
 }
 
