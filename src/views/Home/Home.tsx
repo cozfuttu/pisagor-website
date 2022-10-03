@@ -8,6 +8,10 @@ const ImageContainer = styled.div`
   ${p => p.theme.mediaQueries.m} {
     display: none;
   }
+
+  & > img {
+    max-width: 100%;
+  }
 `
 
 const CircleContainer = styled.div`
@@ -26,7 +30,7 @@ const ButtonContainer = styled(Flex)`
 const Home: React.FC = () => {
   return (
     <Layout>
-      <Flex flexDirection='column' justifyContent='space-between' flex={0.95}>
+      <Flex flexDirection='column' justifyContent='space-between' flex={1} gap={3}>
         <Text variant='xl' color='primary' bold>Web3 Experience With <b>Pisagor Development</b></Text>
         <Text>Discover and design Web3 project for your own <b>desire</b> and Implement with our highly customizable and experienced Development team. Welcome to <b>Pisagor</b>, This is where we help you to reach your Web3 Projects.</Text>
         <Divider fullWidth />
@@ -39,7 +43,7 @@ const Home: React.FC = () => {
       <ImageContainer>
         <img src="img/homeAnimation.gif" alt="Blockchain Animation" style={{ objectFit: 'contain' }} />
 
-        <CircleContainer style={{ top: '15.5%', left: '16.6%' }}>
+        {/*         <CircleContainer style={{ top: '15.5%', left: '16.6%' }}>
           <Circle backgroundColor='primary' />
         </CircleContainer>
 
@@ -53,7 +57,7 @@ const Home: React.FC = () => {
 
         <CircleContainer style={{ top: '9%', right: '2%' }}>
           <Circle backgroundColor='secondary' />
-        </CircleContainer>
+        </CircleContainer> */}
       </ImageContainer>
 
       <CircleContainer style={{ top: '10%', left: '-3%' }}>

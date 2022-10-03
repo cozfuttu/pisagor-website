@@ -4,7 +4,7 @@ const path = require("path");
 require("dotenv").config();
 const { apiRoutes } = require("./routes");
 const app = express();
-const port = process.env.PORT || 8080;
+const port = process.env.PORT || 80;
 
 // app.use("/", express.static("./build"));
 

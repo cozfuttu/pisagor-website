@@ -18,7 +18,7 @@ const TOOLTIP_TEXTS = [
   },
   {
     name: 'approve',
-    details: 'Set the amount of allowance the spender is allowed to transfer from the function caller (msg.sender) balance.',
+    details: 'Set the amount of allowance the spender is allowed to transfer from the function caller (msg.sender) balance. Do not forget to enter the amount multiplied by the decimals.',
   },
   {
     name: 'balanceOf',
@@ -38,11 +38,11 @@ const TOOLTIP_TEXTS = [
   },
   {
     name: 'mint',
-    details: 'Creates/Mints the amount of tokens entered to the given address (to), increasing the total supply.',
+    details: 'Creates/Mints the amount of tokens entered to the given address (to), increasing the total supply. Do not forget to enter the amount multiplied by the decimals.',
   },
   {
     name: 'burn',
-    details: 'Destroys/Burns the amount of tokens entered to the burn address, reducing the total supply.',
+    details: 'Destroys/Burns the amount of tokens entered to the burn address, reducing the total supply. Do not forget to enter the amount multiplied by the decimals.',
   },
   {
     name: 'name',
@@ -58,11 +58,11 @@ const TOOLTIP_TEXTS = [
   },
   {
     name: 'transfer',
-    details: 'Moves the amount of tokens from the function caller address (msg.sender) to the recipient address.',
+    details: 'Moves the amount of tokens from the function caller address (msg.sender) to the recipient address. Do not forget to enter the amount multiplied by the decimals.',
   },
   {
     name: 'transferFrom',
-    details: 'Moves the amount of tokens from sender to recipient using the allowance mechanism.',
+    details: 'Moves the amount of tokens from sender to recipient using the allowance mechanism. Do not forget to enter the amount multiplied by the decimals.',
   },
   {
     name: 'owner',
@@ -80,7 +80,7 @@ const TOOLTIP_TEXTS = [
   // Limited Supply Modifications
   {
     name: 'MAX_SUPPLY',
-    details: 'Returns the maximum supply the token\'s total supply reach.',
+    details: 'Returns the maximum supply the token\'s total supply reach. This value is multiplied by the decimals.',
   },
 
   // Anti-whale Modifications

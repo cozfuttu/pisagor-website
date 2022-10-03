@@ -5,7 +5,6 @@ import { Navbar } from "../Navbar";
 const StyledLayout = styled.main`
   width: 164rem;
   max-width: 86%;
-  max-height: 90vh;
   margin: 6.4rem auto;
   padding: 0 1.6rem;
   display: flex;
