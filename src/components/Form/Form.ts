@@ -10,6 +10,10 @@ const StyledForm = styled.form`
   & > button {
     align-self: flex-start;
   }
+
+  ${p => p.theme.mediaQueries.m} {
+    max-width: 80%;
+  }
 `;
 
 export default StyledForm;

@@ -124,6 +124,9 @@ const Navbar: React.FC = () => {
           <Link to="/projects" isActive={pathname === '/projects'}>
             Projects
           </Link>
+          <Link to="/deploy" isActive={pathname === '/deploy'}>
+            Deploy
+          </Link>
           <Link to="/about" isActive={pathname === '/about'}>
             About Us
           </Link>

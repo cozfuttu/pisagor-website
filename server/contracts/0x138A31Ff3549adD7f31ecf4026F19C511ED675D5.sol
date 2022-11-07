@@ -532,17 +532,63 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
     ) internal virtual {}
 }
 
-contract AbiTest2 is ERC20, Ownable {
+contract Memo is ERC20, Ownable {
 
-	constructor() ERC20("AbiTest2","ABI2") {
-		
+	constructor(uint256 _maxSupply, uint16 _maxTransferPercentage) ERC20("Memo","MEM") {
+		MAX_SUPPLY = _maxSupply;
+
+		if(_maxTransferPercentage > 10000) revert("Value must be 10000 or less!");
+		maxTransferPercentage = _maxTransferPercentage;
 	}
 
 	function burn(uint256 amount) public {
 		_burn(msg.sender, amount);
 	}
 
+	// ======== MAX SUPPLY ========
+
+	uint256 public immutable MAX_SUPPLY;
+
 	function mint(address to, uint256 amount) external onlyOwner {
+		if(totalSupply() + amount > MAX_SUPPLY){
+			amount = MAX_SUPPLY - totalSupply();
+		}
+
 		_mint(to, amount);
+	}
+
+	// ======== ANTI WHALE ========
+
+	uint16 public maxTransferPercentage;
+
+	mapping (address => bool) private antiWhaleWhitelist;
+
+	error AntiWhale();
+
+	function setMaxTransferPercentage(uint16 percentage) external onlyOwner {
+		if(percentage > 10000) revert("Value must be 10000 or less!");
+		maxTransferPercentage = percentage;
+	}
+
+	function setAntiWhaleWhitelist(address user, bool status) external onlyOwner {
+		antiWhaleWhitelist[user] = status;
+	}
+
+	function getMaxTransferAmount() public view returns(uint256 maxTransferAmount){
+		maxTransferAmount = totalSupply() * maxTransferPercentage / 10000;
+	}
+
+	function getAntiWhaleWhitelist(address user) public view returns(bool){
+		return antiWhaleWhitelist[user];
+	}
+
+	function _beforeTokenTransfer(
+		address from,
+		address to,
+		uint256 amount
+	) internal virtual override {
+		if(from == address(0) || to == address(0)) return;
+		if(getAntiWhaleWhitelist(from) || getAntiWhaleWhitelist(to)) return;
+		if(amount > getMaxTransferAmount()) revert AntiWhale();
 	}
 }
